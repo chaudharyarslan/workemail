@@ -50,3 +50,17 @@ test("assignments, empty state and private notes stay in the preview", () => {
   ids.list.children[2].onclick();
   assert.equal(ids.from.textContent, "Maya Shah");
 });
+
+test("production verification rejects stale assets and a public API", async () => {
+  const { verify } = await import("../scripts/verify-site.mjs");
+  const fixture = (api = 404, stale = false) => url => {
+    const file = new URL(url).pathname.slice(1) || "index.html";
+    if (file === "api/health") return new Response("", { status: api });
+    return new Response(stale && file === "site.css" ? "old" : read(file), {
+      headers: { "Content-Security-Policy": "frame-ancestors 'none'" },
+    });
+  };
+  await verify(fixture());
+  await assert.rejects(verify(fixture(200)), /api\/health/);
+  await assert.rejects(verify(fixture(404, true)), /differs/);
+});
