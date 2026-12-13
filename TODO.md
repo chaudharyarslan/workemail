@@ -25,6 +25,10 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 - [ ] **WE-27** After WE-26, add Drizzle schemas and adapters. Verify generated migrations against both SQL dialects and run the same grant tests on both backends.
 - [ ] **WE-28** After WE-26, refresh the lockfile online, audit dependencies, verify npm ci on Linux and macOS and validate local Wrangler bindings.
 
+- [ ] **WE-29** Publishable homepage. Check sample interactions, mobile layout, links and public asset isolation. Revert the site commit to roll back.
+- [ ] **WE-30** After WE-29, gate releases with GitHub Actions. Test pull requests without secrets, validate both Worker packages and reject unsafe deploys. Disable the release job if needed.
+- [ ] **WE-31** After WE-30, check DNS ownership, publish workemail.dev, verify the exact release over HTTPS and confirm private paths return 404. Revert to the last healthy site on failure.
+
 ## Feasibility before architecture approval
 
 | Done | ID | Needs | Scope and test to pass |
