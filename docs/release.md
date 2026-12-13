@@ -4,6 +4,9 @@ The public homepage is an independent static Worker named `workemail-site`. Only
 
 ## First launch
 
+For the offline bundle, run `bash scripts/first-release.sh --check` before publishing. After checking the target domain and credentials, `bash scripts/first-release.sh --publish` imports the bundle into a fresh SSH clone, verifies the push and deploys the public site directly with Wrangler. An initialized remote receives a review branch named `workemail/initial-release`. Merge it to enable the default-branch workflow. A SHA-256 remote receives new commit IDs for the imported SHA-1 history. The original bundle is retained.
+
+
 1. Compare the planning branch with the existing GitHub default branch. The offline Git bundle has independent history. If necessary, clone the existing remote and cherry-pick the planning commits in order on a new branch. Resolve conflicting README and license changes explicitly. Never force-push the bundle over remote history.
 2. Verify the active Cloudflare zone and inspect existing apex records, custom domains, redirects and Workers. Stop if another site occupies the hostname. Preserve mail MX, SPF, DKIM and DMARC records. The [Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) configuration targets only `workemail.dev`. Treat www as a separate future decision.
 3. In [repository environments](https://github.com/chaudharyarslan/workemail/settings/environments), create **production**. Restrict deployments to the default branch. Set a **variable** named `CLOUDFLARE_ACCOUNT_ID` and a **secret** named `CLOUDFLARE_API_TOKEN`. Use the [Cloudflare GitHub Actions instructions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) and scope the Worker deployment token to the intended account and zone. Keep tokens out of source, logs and chat.

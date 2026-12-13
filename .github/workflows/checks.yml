@@ -27,6 +27,7 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check
+      - run: bash tests/release-history.sh
       - run: npm run worker:check
       - run: npm run site:check
       - run: npm run db:local

@@ -31,6 +31,8 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 
 - [ ] **WE-32** Verify offline bundle, local checks and non-forced SSH publication before first deployment. Test empty and initialized remotes. Restore the previous Worker if public verification fails.
 
+- [ ] **WE-33** Import offline history in the remote Git object format. Verify SHA-1 and SHA-256 remotes, file contents and preservation of existing branches. Stop before deployment on mismatch.
+
 ## Feasibility before architecture approval
 
 | Done | ID | Needs | Scope and test to pass |
