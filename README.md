@@ -2,8 +2,9 @@
 
 An open-source workspace for small teams that want to run business email on their own domain. One person can manage a private inbox and help answer a shared address without sharing a password.
 
-**Planning stage · December 2026** — Start with one organization per Cloudflare deployment and a separate outbound mail service. The post-pilot roadmap requires both IMAP mailbox sync and authenticated SMTP submission for desktop and mobile clients. Calendar, booking and file sharing follow mail. No production mail service is included yet.
+**Planning stage · December 2026** — Start with one organization per Cloudflare deployment and a separate Stalwart mailbox server under evaluation. The post-pilot roadmap requires both IMAP mailbox sync and authenticated SMTP submission for desktop and mobile clients. Calendar, booking and file sharing follow mail. No production mail service is included yet.
 
+- [Task checklist and per-task delivery workflow](TODO.md)
 - [Product requirements and release criteria](docs/product.md)
 - [Competitor research and product decisions](docs/research.md)
 - [Technology stack, mail flow and operating costs](docs/architecture.md)
