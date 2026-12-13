@@ -1,6 +1,6 @@
 # WorkEmail delivery checklist
 
-Start with [requirements](docs/product.md), [research](docs/research.md), [proposed architecture](docs/architecture.md) and the [pilot schedule](docs/plan.md). The architecture remains provisional until WE-06 passes.
+Start with [requirements](docs/product.md), [research](docs/research.md), [proposed architecture](docs/architecture.md) and the [pilot schedule](docs/plan.md). The two deployment modes are agreed. WE-06 gates the pilot.
 
 ## Required workflow for every task
 
@@ -19,15 +19,18 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 
 - [ ] **WE-R4** Defer VPS hosting and preserve one D1 database. Test phase boundaries and legacy links. Revert this planning commit if the scope changes.
 
+- [ ] **WE-R5** Supersede WE-R4 with two deployment modes and an explicit upgrade. Check storage isolation and rollback instructions.
+- [ ] **WE-26** Bootstrap web, Worker, storage contracts and local preview. Test build, migration constraints, API and invalid configurations. Roll back by reverting the scaffold commit.
+
 ## Feasibility before architecture approval
 
 | Done | ID | Needs | Scope and test to pass |
 | --- | --- | --- | --- |
-| [ ] | WE-01 | WE-R4 | Document test domain, Cloudflare bindings, budget, recovery and DNS rollback. Verify recovery login without WorkEmail. |
+| [ ] | WE-01 | WE-26 | Document test domain, Cloudflare bindings, budget, recovery and DNS rollback. Verify recovery login without WorkEmail. |
 | [ ] | WE-02 | WE-01 | Store MIME in R2 and receipts, stable UIDs and metadata in D1. Interrupt after indexing and replay. Require one readable message and no loss. |
 | [ ] | WE-03 | WE-01 | Validate managed HTTPS delivery terms for human mail. Test local and external recipients. Verify authentication headers, bounce correlation, Bcc privacy and ambiguous timeout handling. |
-| [ ] | WE-04 | WE-R4 | Test the prototype with three admins on desktop and mobile. Record sender mistakes and repeat the corrected workflow. |
-| [ ] | WE-05 | WE-R4 | Build a Next.js preview on Workers. Test login, protected routes, refresh, assets and API access. Record adapter versions and fallback decision. |
+| [ ] | WE-04 | WE-26 | Test the prototype with three admins on desktop and mobile. Record sender mistakes and repeat the corrected workflow. |
+| [ ] | WE-05 | WE-26 | Build a Next.js preview on Workers. Test login, protected routes, refresh, assets and API access. Record adapter versions and fallback decision. |
 | [ ] | WE-06 | WE-02, WE-03, WE-04, WE-05 | Prove webmail on Workers, D1 and R2 without a VPS. Test access revocation, outages, UID stability and restore. Compare latency and cost with targets. Record go or redesign and rationale. |
 
 ## Pilot
@@ -51,7 +54,7 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 - [ ] **WE-18** After WE-17, test resumable migration against source counts, duplicate imports and deletion from search.
 - [ ] **WE-19** After WE-17, validate calendar invitations, time zones and simultaneous bookings.
 - [ ] **WE-20** After WE-17, verify Drive version recovery, quotas and revoked links.
-- [ ] **WE-25** After WE-17, provision a test VPS. Prove Stalwart or an alternative gateway reads and writes the same D1 database through the Worker API. Verify existing R2 content, concurrent flag edits and rollback without a mailbox mirror.
+- [ ] **WE-25** After WE-17, provision a test VPS. Test the explicit PostgreSQL migration and Stalwart JMAP import. Verify resumption, message hashes, permissions, buffered delivery and rollback before cutover.
 - [ ] **WE-21** After WE-25, deliver P10 IMAP. Test TLS, folder and flag synchronization, UID stability, offline changes and device revocation.
 - [ ] **WE-22** After WE-21, deliver P11 authenticated SMTP. Test TLS enforcement, alias grants, relay denial and single Sent copies. Release both protocols together after Thunderbird, Apple Mail and Outlook pass.
 - [ ] **WE-23** After WE-22, validate Docker installation, upgrades, backup and restore against the same mailbox tests.

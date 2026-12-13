@@ -23,7 +23,7 @@ WE-02 and WE-03 depend on WE-01. Design can proceed independently. Do not start 
 
 ## Required post-pilot milestone · P10 and P11
 
-Outside the 12-week estimate, deliver IMAP and SMTP together. Provision the VPS only at this stage. Prove Stalwart or an alternative protocol gateway can use the same D1 database and R2 objects without replication. Rehearse listener activation and rollback against existing pilot mailboxes. Compare message counts, content hashes, folders and flags before and after activation. No bulk mailbox migration is planned.
+Outside the 12-week estimate, deliver IMAP and SMTP together. Provision the VPS only at this stage. Rehearse the explicit D1 to PostgreSQL upgrade and Stalwart mailbox import with interrupted batches and buffered inbound mail. Rehearse listener activation and rollback against existing pilot mailboxes. Compare message counts, content hashes, folders and flags before and after activation. Verify rollback before switching MX.
 
 Test Thunderbird, Apple Mail and Outlook against webmail. Verify offline reconciliation, stable IMAP UIDs across restarts, alias submission, reply threading and a single Sent copy. Reject cleartext authentication and unauthorized relay. Revoke a device credential and verify that its active sessions close and reconnect fails. Publish tested versions and setup instructions before release.
 
