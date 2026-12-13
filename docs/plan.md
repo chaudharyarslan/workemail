@@ -4,7 +4,7 @@ Estimate for two experienced full-stack engineers with part-time design and mail
 
 | Weeks | Deliverable | Exit test |
 | --- | --- | --- |
-| 1–2 | Feasibility and UX · P01, P04, P05 | On an isolated subdomain, stage in R2, import into Stalwart, read via JMAP, submit through Stalwart and receive a reply. Inspect SPF, DKIM and DMARC at two independent recipient providers. Verify bounces, duplicate handling, mixed local and external recipients, and staging cleanup. Review the prototype with three administrators. |
+| 1–2 | Feasibility and UX · P01, P04, P05 | On an isolated subdomain, store MIME in R2, index in D1, read via the Worker API, submit through an approved managed provider and receive a reply. Inspect SPF, DKIM and DMARC at two independent recipient providers. Verify bounces, duplicate handling, mixed local and external recipients, and replay recovery. Review the prototype with three administrators. |
 | 3–4 | Installation, directory and grants · P01–03 | Bootstrap the monorepo, CI, preview environment and migrations. Install from a clean account using documented steps. Test last-owner protection and private mailbox denial through every access path. |
 | 5–6 | Inbound mail and reading · P04, P06 | Implement jobs, safe MIME rendering, scanning, thread list and search. Replay a fixture corpus including nested MIME, malicious HTML and boundary sizes. Recover after forced queue failure. |
 | 7–8 | Compose and contacts · P05, P08 | Restore a draft after reload. Verify alias permissions, reply-all, Bcc privacy, export fidelity and explicit failure states. Simulate a timeout after provider acceptance without resending. |
@@ -13,17 +13,17 @@ Estimate for two experienced full-stack engineers with part-time design and mail
 
 ## First implementation tickets
 
-1. **WE-01 · Platform** — record domain ownership, test addresses, mail host prerequisites, provider terms, cost ceiling and rollback owner. Confirm an independent recovery login.
+1. **WE-01 · Platform** — record domain ownership, test addresses, Cloudflare bindings, provider terms, cost ceiling and rollback owner. Confirm an independent recovery login.
 2. **WE-02 · Platform** — create a minimal disposable Worker, D1 receipt table, private bucket and local MIME fixtures. Prove recovery on storage failure.
 3. **WE-03 · Mail** — provision a restricted test identity and prove submission, signed delivery and bounce correlation. Capture redacted results in a decision record.
 4. **WE-04 · Design** — observe testers switching inboxes, assigning and replying on desktop and phone. Resolve sender confusion before building components.
-5. **WE-05 · Engineering** — lock compatible stable dependencies and automate type checks, lint, unit tests, migrations, production build and browser smoke tests.
+5. **WE-05 · Engineering** — test Next.js on Workers and record the adapter decision. Pin dependencies and automate checks in WE-07.
 
 WE-02 and WE-03 depend on WE-01. Design can proceed independently. Do not start production onboarding until the mail path works end to end.
 
 ## Required post-pilot milestone · P10 and P11
 
-Outside the 12-week estimate, deliver IMAP and SMTP together. Rehearse listener activation and rollback against existing pilot mailboxes. Compare message counts, content hashes, folders and flags before and after activation. No bulk mailbox migration is planned.
+Outside the 12-week estimate, deliver IMAP and SMTP together. Provision the VPS only at this stage. Prove Stalwart or an alternative protocol gateway can use the same D1 database and R2 objects without replication. Rehearse listener activation and rollback against existing pilot mailboxes. Compare message counts, content hashes, folders and flags before and after activation. No bulk mailbox migration is planned.
 
 Test Thunderbird, Apple Mail and Outlook against webmail. Verify offline reconciliation, stable IMAP UIDs across restarts, alias submission, reply threading and a single Sent copy. Reject cleartext authentication and unauthorized relay. Revoke a device credential and verify that its active sessions close and reconnect fails. Publish tested versions and setup instructions before release.
 

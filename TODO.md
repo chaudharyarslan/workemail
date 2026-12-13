@@ -17,16 +17,18 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 - [ ] **WE-R2** Revise the proposed mail flows. Check the same store supports the pilot and future native clients on paper.
 - [ ] **WE-R3** Establish this checklist and automated documentation checks. Verify local links, IDs, dependencies and protocol coverage.
 
+- [ ] **WE-R4** Defer VPS hosting and preserve one D1 database. Test phase boundaries and legacy links. Revert this planning commit if the scope changes.
+
 ## Feasibility before architecture approval
 
 | Done | ID | Needs | Scope and test to pass |
 | --- | --- | --- | --- |
-| [ ] | WE-01 | WE-R3 | Document test domain, host, budget, recovery and DNS rollback. Verify recovery login without WorkEmail. |
-| [ ] | WE-02 | WE-01 | Stage inbound MIME, persist receipts and import to Stalwart. Interrupt after import and replay. Require one readable message and no loss. |
-| [ ] | WE-03 | WE-01 | Send to local and external test recipients. Verify authentication headers, bounce correlation, Bcc privacy and ambiguous timeout handling. |
-| [ ] | WE-04 | WE-R3 | Test the prototype with three admins on desktop and mobile. Record sender mistakes and repeat the corrected workflow. |
-| [ ] | WE-05 | WE-R3 | Build a Next.js preview on Workers. Test login, protected routes, refresh, assets and API access. Record adapter versions and fallback decision. |
-| [ ] | WE-06 | WE-02, WE-03, WE-04, WE-05 | Test JMAP and IMAP flag sync, SMTP submission, access revocation, outages and restore on an isolated host. Compare latency and cost with targets. Record go or redesign and rationale. |
+| [ ] | WE-01 | WE-R4 | Document test domain, Cloudflare bindings, budget, recovery and DNS rollback. Verify recovery login without WorkEmail. |
+| [ ] | WE-02 | WE-01 | Store MIME in R2 and receipts, stable UIDs and metadata in D1. Interrupt after indexing and replay. Require one readable message and no loss. |
+| [ ] | WE-03 | WE-01 | Validate managed HTTPS delivery terms for human mail. Test local and external recipients. Verify authentication headers, bounce correlation, Bcc privacy and ambiguous timeout handling. |
+| [ ] | WE-04 | WE-R4 | Test the prototype with three admins on desktop and mobile. Record sender mistakes and repeat the corrected workflow. |
+| [ ] | WE-05 | WE-R4 | Build a Next.js preview on Workers. Test login, protected routes, refresh, assets and API access. Record adapter versions and fallback decision. |
+| [ ] | WE-06 | WE-02, WE-03, WE-04, WE-05 | Prove webmail on Workers, D1 and R2 without a VPS. Test access revocation, outages, UID stability and restore. Compare latency and cost with targets. Record go or redesign and rationale. |
 
 ## Pilot
 
@@ -49,7 +51,8 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 - [ ] **WE-18** After WE-17, test resumable migration against source counts, duplicate imports and deletion from search.
 - [ ] **WE-19** After WE-17, validate calendar invitations, time zones and simultaneous bookings.
 - [ ] **WE-20** After WE-17, verify Drive version recovery, quotas and revoked links.
-- [ ] **WE-21** After WE-17, deliver P10 IMAP. Test TLS, folder and flag synchronization, UID stability, offline changes and device revocation.
+- [ ] **WE-25** After WE-17, provision a test VPS. Prove Stalwart or an alternative gateway reads and writes the same D1 database through the Worker API. Verify existing R2 content, concurrent flag edits and rollback without a mailbox mirror.
+- [ ] **WE-21** After WE-25, deliver P10 IMAP. Test TLS, folder and flag synchronization, UID stability, offline changes and device revocation.
 - [ ] **WE-22** After WE-21, deliver P11 authenticated SMTP. Test TLS enforcement, alias grants, relay denial and single Sent copies. Release both protocols together after Thunderbird, Apple Mail and Outlook pass.
 - [ ] **WE-23** After WE-22, validate Docker installation, upgrades, backup and restore against the same mailbox tests.
 - [ ] **WE-24** After WE-23, test scoped API keys, external identity mapping and signed webhook replay protection.

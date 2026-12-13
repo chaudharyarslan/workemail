@@ -2,7 +2,7 @@
 
 ## Release outcome
 
-A team can operate its own domain, give each member a private inbox, and handle support mail together from desktop or mobile browsers. Start with a test subdomain. The pilot supports new mail only. Keep the previous provider available for history until migration is verified.
+A team can operate its own domain, give each member a private inbox, and handle support mail together from desktop or mobile browsers. Start with a test subdomain. The pilot supports new mail only and requires no VPS. Enable external correspondence only after validating a managed sending service for this use. Keep the previous provider available for history until migration is verified.
 
 ## Required for the pilot
 
@@ -33,7 +33,7 @@ A team can operate its own domain, give each member a private inbox, and handle 
 1. **Migration and productivity** — resumable MBOX import with duplicate report, CSV import, full-body search with deletion tests, labels, rules, snooze, scheduled send and templates. Require verified import counts before a full mailbox migration.
 2. **Calendar and booking** — personal and shared calendars, time zones, recurring events, invitations, RSVP, free/busy and booking links. Test daylight-saving transitions and simultaneous reservations.
 3. **Drive** — folders, version history, quotas, expiring links, attachment-to-file conversion and revocation. Verify revoked links stop working immediately.
-4. **Native mail clients (required)** — support both IMAP and authenticated SMTP submission. Publish per-account settings and instructions for Thunderbird, Apple Mail and Outlook. JMAP remains optional for clients.
+4. **Native mail clients (required)** — keep the same D1 mailbox database and R2 objects when adding a VPS. Evaluate Stalwart against this constraint. Support both IMAP and authenticated SMTP submission. Publish per-account settings and instructions for Thunderbird, Apple Mail and Outlook. JMAP remains optional for clients.
    - **P10 · IMAP** — sync folders, messages, read and starred flags, moves, deletions and drafts in both directions. Reconnect after offline changes without losing messages or duplicating them. Keep team notes private to the web app.
    - **P11 · SMTP** — send from authorized identities with attachments and Bcc. Reject unauthorized aliases and unauthenticated relay. Verify one Sent copy per submission with each documented client configuration.
 5. **Deployment and integrations** — portable Docker edition, external identity providers, signed webhooks and scoped API keys. Evaluate managed hosting separately after tenant-isolation review.

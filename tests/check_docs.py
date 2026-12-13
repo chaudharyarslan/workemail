@@ -22,3 +22,12 @@ for protocol in ("IMAP", "SMTP"):
     for file in ("TODO.md", "docs/architecture.md", "docs/product.md", "docs/plan.md"):
         assert protocol in (root / file).read_text(), (file, protocol)
 print(f"Local links, {len(seen)} ordered tasks and protocol coverage passed")
+
+architecture = (root / "docs/architecture.md").read_text()
+pilot, later = architecture.split("## Native client access after the pilot")
+schedule = (root / "docs/plan.md").read_text().split("## Required post-pilot")[0]
+for section in (pilot, schedule, tasks.split("## Feasibility")[1].split("## After the pilot")[0]):
+    assert "Stalwart" not in section, "Stalwart must remain post-pilot"
+    assert "D1" in section and "R2" in section
+assert "WE-25" in seen and "same D1" in later and "Stalwart" in later
+print("Cloudflare pilot and shared database roadmap checks passed")
