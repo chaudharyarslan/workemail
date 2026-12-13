@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorkEmail • Inbox concept</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui;color:var(--ink);background:var(--bg);--bg:#fff;--soft:#f5f7f8;--ink:#172c31;--muted:#576c72;--line:#dfe7e8;--accent:#08665d;--wash:#e1f3ee;--note:#fff2d3}
+@media(prefers-color-scheme:dark){body{--bg:#142226;--soft:#192c30;--ink:#eff7f5;--muted:#afc1c5;--line:#33484e;--accent:#91e0cd;--wash:#214541;--note:#504127}}
+main{display:grid;grid-template-columns:210px minmax(290px,29vw) 1fr;height:100dvh}nav,section,article{overflow:auto;border-right:1px solid var(--line);min-width:0}nav{background:var(--soft);padding:22px 14px}header,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}strong{font-size:19px;letter-spacing:-.6px}svg{width:32px;color:var(--accent)}small,time,.hint{color:var(--muted);font-size:12px}nav small{display:block;margin:32px 10px 8px;font-weight:600;text-transform:uppercase;letter-spacing:1px}button,input,textarea{font:inherit;color:inherit;border-radius:9px;border:1px solid var(--line);background:var(--bg);min-height:44px;padding:9px 12px}button{cursor:pointer;font-weight:550}button:hover{border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}nav button{background:transparent;width:100%;text-align:left;border-color:transparent}.on{background:var(--wash);color:var(--accent)}.primary{background:var(--accent);color:var(--bg);border-color:transparent}input,textarea{width:100%}#list button{display:block;width:100%;border:0;border-radius:0;border-bottom:1px solid var(--line);text-align:left;padding:19px 20px;color:var(--ink)}#list button:hover{background:var(--soft)}#list .on{box-shadow:inset 3px 0 var(--accent)}time{float:right;font-weight:400}#list span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:400;color:var(--muted)}#list b{display:block;margin:5px 0 2px}#read{max-width:800px;margin:auto;padding:clamp(18px,3vw,50px)}h1{font-size:clamp(23px,2.1vw,34px);line-height:1.2;letter-spacing:-.7px;margin:0 0 25px}i{font-style:normal;background:var(--wash);color:var(--accent);padding:10px;border-radius:50%;font-weight:650}p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.7;margin:26px 0}.note{background:var(--note);padding:14px;border-radius:10px}form{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:32px}textarea{resize:vertical;min-height:110px;border:none;margin:8px 0}.back{display:none}footer{margin:40px 10px;font-size:12px;color:var(--muted)}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}nav{padding:12px}nav small,footer{display:none}nav button{width:auto;margin-top:10px}nav .row{padding-left:8px}article,.reading nav,.reading section{display:none}.reading article,.back{display:block}header{padding:12px}#read{padding:20px}}
+</style>
+<main>
+<nav><div class="row"><svg viewBox="0 0 32 32" aria-hidden="true"><rect y="2" width="32" height="28" rx="8" fill="currentColor"/><path d="M6 11l5 11 5-9 5 9 5-11" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linejoin="round"/></svg><strong>WorkEmail</strong></div>
+<small>Private</small><button id="personal">Personal</button>
+<small>Team inboxes</small><button id="support">Support</button><button id="mine">Assigned to me</button>
+<footer>Northwind Studio<br>Alex Morgan · Admin</footer></nav>
+<section><header><strong id="title"></strong><small>Local demo</small><input type="search" id="search" aria-label="Search inbox" placeholder="Search conversations"></header><div id="list"></div></section>
+<article><header><button class="back" id="back">← Inbox</button><span id="state"></span><div class="row"><button id="assign"></button><button id="resolve"></button></div></header>
+<div id="read"><h1 id="subject"></h1><div class="row"><i id="avatar"></i><div><b id="sender"></b><br><small id="to"></small></div></div><p id="body"></p><div id="history"></div>
+<form><div class="row"><button type="button" id="reply">Reply</button><button type="button" id="note">Internal note</button></div>
+<textarea aria-label="Message" id="draft" required></textarea><div class="row"><button class="primary" id="send"></button><small>No email leaves this demo</small></div></form></div></article>
+</main>
+<script>
+const $=id=>document.getElementById(id), rows=[
+['Nora Bell','Moving our launch to Thursday','Can we move the launch review to Thursday morning? Our design team has a few final changes to the landing page.\n\nWould 10 am Pacific work for your team?','10:42'],
+['Theo Park','New teammate invitation','Could you resend the invitation for our new designer? The previous link expired.','10:15'],
+['Maya Shah','Invoice for November','Thanks for sharing the statement. Could you include our purchase order number on the invoice?','9:28'],
+['Leo Chen','Feedback on the new site','The new navigation looks great on mobile. Thanks for turning this around so quickly.','Mon'],
+['Ava Hill','December planning','I booked the studio for our planning afternoon. Please bring your notes on the winter campaign.','11:20'],
+['Jon Reed','Coffee next week?','Are you free on Tuesday morning to catch up?','Fri']
+].map(([name,subject,body,time],id)=>({name,subject,body,time,id,private:id>=4,mine:id===1,history:[],drafts:['','']}))
+let box='support',current,mode=0
+function render(id,open=false){
+ for(const key of ['support','mine','personal'])$(key).classList.toggle('on',key===box)
+ $('title').textContent=$(box).textContent
+ const matches=rows.filter(r=>(box==='personal'?r.private:box==='mine'?r.mine:!r.private)&&[r.name,r.subject,r.body].join(' ').toLowerCase().includes($('search').value.toLowerCase()))
+ current=matches.find(r=>r.id===id)||matches[0]
+ $('list').replaceChildren()
+ for(const r of matches){
+ const b=document.createElement('button')
+ b.innerHTML='<time>'+r.time+'</time>'+r.name+'<b>'+r.subject+'</b><span>'+r.body+'</span><small>'+(r.private?'':(r.done?'Resolved':'Open')+(r.mine?' · You':''))+'</small>'
+ b.className=r===current?'on':''
+ b.onclick=()=>render(r.id,true)
+ $('list').append(b)
+ }
+ $('read').hidden=!current
+ $('state').textContent=''
+ for(const key of ['assign','resolve','note'])$(key).hidden=!current||current.private
+ document.body.classList.toggle('reading',open&&!!current)
+ if(!current){$('list').innerHTML='<p style="padding:20px">No conversations</p>';return}
+ const r=current
+ $('state').textContent=r.private?'Private':(r.done?'Resolved':'Open')+' · '+(r.mine?'Assigned to you':'Unassigned')
+ $('assign').textContent=r.mine?'Unassign':'Assign to me'
+ $('resolve').textContent=r.done?'Reopen':'Resolve'
+ $('subject').textContent=r.subject
+ $('avatar').textContent=r.name.split(' ').map(s=>s[0]).join('')
+ $('sender').textContent=r.name+' · '+r.time
+ $('to').textContent='To '+(r.private?'alex':'support')+'@example.com'
+ $('body').textContent='Hi '+(r.private?'Alex':'team')+',\n\n'+r.body+'\n\nThanks,\n'+r.name.split(' ')[0]
+ $('history').replaceChildren(...r.history.map(([note,msg])=>{const p=document.createElement('p');p.className=note?'note':'';p.textContent=(note?'Internal note · Team only':'You · Simulated reply')+'\n'+msg;return p}))
+ edit(0)
+}
+function edit(n){
+ mode=n
+ $('reply').classList.toggle('on',!n)
+ $('note').classList.toggle('on',!!n)
+ $('draft').value=current.drafts[n]
+ $('draft').placeholder=n?'Visible only to the support team':'Reply from '+(current.private?'alex':'support')+'@example.com'
+ $('send').textContent=n?'Add note':'Simulate reply'
+}
+$('draft').oninput=e=>current.drafts[mode]=e.target.value
+$('reply').onclick=()=>edit(0)
+$('note').onclick=()=>edit(1)
+$('send').form.onsubmit=e=>{e.preventDefault();if(!$('draft').value.trim())return;current.history.push([mode,$('draft').value]);current.drafts[mode]='';render(current.id,true)}
+$('assign').onclick=()=>{current.mine=!current.mine;render(current.id,true)}
+$('resolve').onclick=()=>{current.done=!current.done;render(current.id,true)}
+$('back').onclick=()=>document.body.classList.remove('reading')
+$('search').oninput=()=>render()
+for(const key of ['support','mine','personal'])$(key).onclick=()=>{box=key;$('search').value='';render()}
+render()
+</script></html>
