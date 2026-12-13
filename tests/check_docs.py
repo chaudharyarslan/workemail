@@ -30,4 +30,4 @@ for section in (pilot, schedule, tasks.split("## Feasibility")[1].split("## Afte
     assert "Stalwart" not in section, "Stalwart must remain post-pilot"
     assert "D1" in section and "R2" in section
 assert "WE-25" in seen and "PostgreSQL" in later and "roll back" in later and "Stalwart" in later
-print("Cloudflare pilot and shared database roadmap checks passed")
+print("Cloudflare pilot and PostgreSQL upgrade roadmap checks passed")

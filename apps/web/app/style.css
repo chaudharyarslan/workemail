@@ -1,0 +1,48 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 14px/1.55 system-ui }
+main {
+  --bg:#fff; --side:#f6f8fa; --line:#e2e7eb; --ink:#162833; --muted:#546575; --accent:#05675f; --wash:#e4f4ee;
+  background:var(--bg); color:var(--ink); display:grid; height:100dvh;
+  grid-template-columns:218px minmax(285px,28%) minmax(0,1fr)
+}
+.dark { color-scheme:dark; --bg:#132027; --side:#182831; --ink:#f0f6f7; --muted:#b3c5ce; --accent:#8debd4; --wash:#21483f; --line:#30434e }
+nav,section,article { overflow:auto; border-right:1px solid var(--line) }
+nav { padding:18px 14px; background:var(--side); display:flex; flex-direction:column; gap:5px }
+.brand,.sender,header,button,label,.team { display:flex; align-items:center; gap:10px }
+.brand { font-weight:750; font-size:21px; letter-spacing:-.8px; padding:5px 10px }
+.brand svg,.thread span { color:var(--accent) }
+button,input,textarea { background:transparent; font:inherit; color:inherit; border:0; border-radius:9px }
+button { cursor:pointer; min-height:44px; padding:8px 12px; font-weight:550 }
+button:hover { background:var(--line) }
+button[aria-pressed=true],button[aria-current=true],i { background:var(--wash); color:var(--accent) }
+small,time,.preview,.team { font-size:13px; color:var(--muted) }
+small,time { margin-left:auto }
+.team { margin:25px 10px 12px }
+.theme { margin-top:auto }
+header { padding:12px 18px; min-height:72px; border-bottom:1px solid var(--line); flex-wrap:wrap }
+h2 { margin:0; letter-spacing:-.5px }
+label { margin:16px; background:var(--side); padding:0 12px; border-radius:10px; border:1px solid var(--line) }
+input { min-width:0; width:100%; height:42px }
+.thread { display:block; width:100%; padding:18px; text-align:left; border-radius:0; border-bottom:1px solid var(--line) }
+.thread div { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; margin-top:3px }
+.preview { font-weight:400 }
+time { float:right; font-weight:400 }
+.letter { max-width:790px; margin:auto; padding:clamp(18px,3.5vw,54px) }
+h1 { margin:0 0 24px; line-height:1.2; letter-spacing:-1px; font-size:clamp(24px,2vw,32px) }
+i { font-style:normal; font-weight:650; border-radius:50%; padding:12px }
+.letter p { white-space:pre-line; font-size:16px; line-height:1.75; margin:30px 0 }
+.draft { padding:16px; border:1px solid var(--line); border-radius:14px }
+.draft svg { vertical-align:middle }
+textarea { display:block; resize:vertical; width:100%; min-height:110px; margin:10px 0; font-size:16px }
+section p { text-align:center }
+.back { display:none }
+@media(max-width:900px) {
+  main { display:block; overflow:auto }
+  nav { flex-direction:row; flex-wrap:wrap; align-items:center }
+  .brand { width:100% }
+  .theme { position:absolute; right:14px; top:18px }
+  nav button,article button { padding:6px; gap:5px; font-size:13px }
+  .team,.theme span,article,[data-reading=true] nav,[data-reading=true] section { display:none }
+  [data-reading=true] article,.back { display:block }
+  header { padding:8px; gap:4px }
+}

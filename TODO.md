@@ -22,6 +22,9 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 - [ ] **WE-R5** Supersede WE-R4 with two deployment modes and an explicit upgrade. Check storage isolation and rollback instructions.
 - [ ] **WE-26** Bootstrap web, Worker, storage contracts and local preview. Test build, migration constraints, API and invalid configurations. Roll back by reverting the scaffold commit.
 
+- [ ] **WE-27** After WE-26, add Drizzle schemas and adapters. Verify generated migrations against both SQL dialects and run the same grant tests on both backends.
+- [ ] **WE-28** After WE-26, refresh the lockfile online, audit dependencies, verify npm ci on Linux and macOS and validate local Wrangler bindings.
+
 ## Feasibility before architecture approval
 
 | Done | ID | Needs | Scope and test to pass |
@@ -37,7 +40,7 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 
 | Done | ID | Needs | Scope and test to pass |
 | --- | --- | --- | --- |
-| [ ] | WE-07 | WE-06 | Pin dependencies, configure CI and separate preview bindings. Verify clean install, build, migration and failed-test blocking. |
+| [ ] | WE-07 | WE-06, WE-27, WE-28 | Pin dependencies, configure CI and separate preview bindings. Verify clean install, build, migration and failed-test blocking. |
 | [ ] | WE-08 | WE-07 | P01 domain wizard. Detect wrong TXT and conflicting MX before activation. |
 | [ ] | WE-09 | WE-08 | P02–P03 roles and grants. Test private mailbox isolation, last owner and suspension across sockets and downloads. |
 | [ ] | WE-10 | WE-09 | P04 receiving and scanning. Replay nested, oversized and malformed MIME. Test quarantine and dead-letter recovery. |
