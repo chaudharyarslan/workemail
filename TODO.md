@@ -29,6 +29,8 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 - [ ] **WE-30** After WE-29, gate releases with GitHub Actions. Test pull requests without secrets, validate both Worker packages and reject unsafe deploys. Disable the release job if needed.
 - [ ] **WE-31** After WE-30, check DNS ownership, publish workemail.dev, verify the exact release over HTTPS and confirm private paths return 404. Revert to the last healthy site on failure.
 
+- [ ] **WE-32** Verify offline bundle, local checks and non-forced SSH publication before first deployment. Test empty and initialized remotes. Restore the previous Worker if public verification fails.
+
 ## Feasibility before architecture approval
 
 | Done | ID | Needs | Scope and test to pass |
