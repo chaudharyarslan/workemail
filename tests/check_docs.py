@@ -21,3 +21,21 @@ for section in (pilot, schedule):
     assert "D1" in section and "R2" in section
 assert "PostgreSQL" in later and "roll back" in later and "Stalwart" in later
 print("Cloudflare pilot and PostgreSQL upgrade roadmap checks passed")
+
+operations = (root / "docs/operations.md").read_text()
+for section in (
+    "## Test domain and Cloudflare resources",
+    "## Budget and alerts",
+    "## Account recovery and backup",
+    "## DNS change and rollback",
+):
+    assert section in operations, f"Missing operations section: {section}"
+for requirement in (
+    "workemail-site",
+    "workemail-pilot-mail",
+    "$25 USD per month",
+    "has not been verified",
+    "Never replace apex or existing mailbox MX records",
+):
+    assert requirement in operations, f"Missing pilot safeguard: {requirement}"
+print("Pilot operations plan and recovery safeguards passed")
