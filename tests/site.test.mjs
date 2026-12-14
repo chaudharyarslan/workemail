@@ -53,14 +53,18 @@ test("assignments, empty state and private notes stay in the preview", () => {
 
 test("production verification rejects stale assets and a public API", async () => {
   const { verify } = await import("../scripts/verify-site.mjs");
-  const fixture = (api = 404, stale = false) => url => {
+  const fixture = (api = 404, stale = false, privatePath = 404) => url => {
     const file = new URL(url).pathname.slice(1) || "index.html";
     if (file === "api/health") return new Response("", { status: api });
+    if (["AGENTS.md", "TODO.md", "AGENTS.private.md", "TODO.private.md"].includes(file)) {
+      return new Response("", { status: privatePath });
+    }
     return new Response(stale && file === "site.css" ? "old" : read(file), {
       headers: { "Content-Security-Policy": "frame-ancestors 'none'" },
     });
   };
   await verify(fixture());
   await assert.rejects(verify(fixture(200)), /api\/health/);
+  await assert.rejects(verify(fixture(404, false, 200)), /AGENTS\.md/);
   await assert.rejects(verify(fixture(404, true)), /differs/);
 });

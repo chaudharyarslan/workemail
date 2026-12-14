@@ -2,7 +2,18 @@
 # Publish committed changes to a review branch. Never deploy or update main.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-[[ $# -eq 0 ]] || { echo "Usage: bash scripts/push.sh" >&2; exit 2; }
+branch_override=""
+case $# in
+  0) ;;
+  2)
+    [[ "$1" == "--branch" && "$2" =~ ^workemail/[A-Za-z0-9._/-]+$ ]] || {
+      echo "Usage: bash scripts/push.sh [--branch workemail/existing-review-branch]" >&2
+      exit 2
+    }
+    branch_override=$2
+    ;;
+  *) echo "Usage: bash scripts/push.sh [--branch workemail/existing-review-branch]" >&2; exit 2 ;;
+esac
 remote=git@github.com:chaudharyarslan/workemail.git
 root=$PWD
 work=$(mktemp -d "${TMPDIR:-/tmp}/workemail-push.XXXXXXXX")
@@ -21,29 +32,46 @@ else
 fi
 tip=$(git rev-parse refs/workemail/tip)
 git merge-base --is-ancestor "$base" "$tip"
-branch=workemail/update-${tip:0:12}
+branch=${branch_override:-workemail/update-${tip:0:12}}
 if git merge-base --is-ancestor "$tip" origin/main; then
   echo "Already merged into main."
   exit 0
 fi
-git switch -qc "$branch"
-if git merge-base --is-ancestor origin/main "$tip"; then
-  git merge --ff-only "$tip"
-else
-  # A merge or squash on GitHub can change commit IDs. Replay only the handoff range.
-  if [[ -n "$(git rev-list --merges "$base..$tip")" ]]; then
-    echo "Unexpected merge in handoff. Review the commit range before pushing." >&2
-    exit 1
-  fi
-  git cherry origin/main "$tip" "$base" > "$work/commits"
-  while read -r action commit; do
-    if [[ "$action" == + ]]; then
-      git cherry-pick --empty=drop "$commit" || {
-        echo "Cannot apply $commit cleanly to main. Nothing pushed." >&2
-        exit 1
-      }
+remote_tip=""
+if git ls-remote --exit-code --heads origin "refs/heads/$branch" > /dev/null; then
+  git fetch --quiet origin "refs/heads/$branch:refs/remotes/origin/$branch"
+  remote_tip=$(git rev-parse "refs/remotes/origin/$branch")
+  if git merge-base --is-ancestor "$remote_tip" origin/main; then
+    if [[ -n "$branch_override" ]]; then
+      echo "The requested review branch is already merged. Choose a new branch for this task." >&2
+      exit 1
     fi
-  done < "$work/commits"
+    echo "The generated review branch is already merged."
+    exit 0
+  fi
+  git switch -qc "$branch" "$remote_tip"
+  replay_base=$remote_tip
+else
+  git switch -qc "$branch"
+  replay_base=origin/main
+fi
+# Replay only handoff commits whose changes are not already on the target branch.
+if [[ -n "$(git rev-list --merges "$base..$tip")" ]]; then
+  echo "Unexpected merge in handoff. Review the commit range before pushing." >&2
+  exit 1
+fi
+git cherry "$replay_base" "$tip" "$base" > "$work/commits"
+while read -r action commit; do
+  if [[ "$action" == + ]]; then
+    git cherry-pick --empty=drop "$commit" || {
+      echo "Cannot apply $commit cleanly to the review branch. Nothing pushed." >&2
+      exit 1
+    }
+  fi
+done < "$work/commits"
+if [[ -n "$remote_tip" && "$(git rev-parse HEAD)" == "$remote_tip" ]]; then
+  echo "Already published."
+  exit 0
 fi
 if git diff --quiet origin/main HEAD; then
   echo "No pending changes relative to main."
@@ -52,17 +80,8 @@ fi
 git diff --check origin/main HEAD
 git log --oneline origin/main..HEAD
 url="https://github.com/chaudharyarslan/workemail/compare/main...$branch?expand=1"
-if git ls-remote --exit-code --heads origin "refs/heads/$branch" > /dev/null; then
-  git fetch --quiet origin "refs/heads/$branch"
-  git diff --quiet FETCH_HEAD HEAD || {
-    echo "The review branch already exists with different content. Nothing overwritten." >&2
-    exit 1
-  }
-  echo "Already published. $url"
-  exit 0
-fi
 git push origin "HEAD:refs/heads/$branch"
 sha=$(git ls-remote origin "refs/heads/$branch" | awk '{print $1}')
 [[ "$sha" == "$(git rev-parse HEAD)" ]] || { echo "Remote verification failed." >&2; exit 1; }
 echo "Verified $sha"
-echo "Open a pull request: $url"
+echo "Open or review the pull request: $url"
