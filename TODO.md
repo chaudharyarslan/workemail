@@ -8,8 +8,9 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 2. **Implement** only that task. Include documentation, migrations and regression fixtures as applicable. Split oversized items into numbered subtasks with their own workflow.
 3. **Test** the acceptance case below and a failure case. Record commands, results and skipped checks in the commit body or linked PR. For docs run `python3 tests/check_docs.py`. For code run the affected suites plus lint, typecheck and build once configured. Use isolated mailboxes for live tests.
 4. **Commit** after tests pass. Stage named files, review `git diff --cached`, run `git diff --cached --check`, then commit one focused change, e.g. `git commit -m "WE-02 Recover interrupted inbound receipts"`.
-5. **Push** each commit to the intended feature branch with `git push -u origin HEAD`. Verify the remote branch SHA against `git rev-parse HEAD` and check required CI. Never force-push. If blocked, keep the ID open, record the blocker and retry that commit before dependent implementation.
-6. **Close** only after remote verification. Record the SHA and test evidence in the task tracker or PR. Reconcile checkboxes in the next tracker update. A local commit alone is incomplete.
+5. **Hand off** after testing and committing. The assistant stops here. For this offline workspace, refresh workemail-planning.bundle with the workemail/planning tip and release-base pointing to the last integrated local commit. Keep all unmerged changes in the range. Verify the bundle and report the commit ID.
+6. **Publish** as the maintainer. Run `bash scripts/push.sh`, use the printed link to open a PR, review CI and merge. Only the maintainer runs `bash scripts/deploy.sh --publish` for a production homepage change. See the [release guide](docs/release.md).
+7. **Close** after the maintainer confirms the remote SHA, checks and any required deployment. No automatic push or deployment by the assistant.
 
 ## Planning work awaiting publication
 
@@ -36,6 +37,10 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 - [ ] **WE-34** Verify release jobs and deployed assets independently. Use SHA-256 compatible checkout. Confirm failed, absent and skipped checks do not pass. Revert the workflow change if runner compatibility fails.
 
 - [ ] **WE-35** Repair the 29 incomplete optional packages and validate the lockfile before npm ci. Reproduce the old failure, run a clean install and verify PR checks before closing.
+
+- [ ] **WE-36** Keep CI required while Cloudflare settings are pending. Test both missing, each missing and both present. Verify intentional deferral on main and revert the gate if it misclassifies real failures.
+
+- [ ] **WE-37** Separate maintainer push and production commands. Verify branch replay, repeat runs, conflict handling and deployment isolation. Keep main and production unchanged during testing.
 
 ## Feasibility before architecture approval
 
