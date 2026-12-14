@@ -35,10 +35,21 @@ bash scripts/push.sh
 [[ "$(git --git-dir="$remote" show "$branch:file")" == local ]]
 [[ "$(git --git-dir="$remote" show "$branch:other")" == upstream ]]
 bash scripts/push.sh | grep 'Already published'
+git -C "$src" switch -q workemail/planning
+echo follow-up >> "$src/file"
+git -C "$src" commit -qam "Follow-up fix"
+git -C "$src" bundle create "$root/files/workemail-planning.bundle" HEAD workemail/planning release-base
+bash scripts/push.sh --branch "$branch"
+[[ "$(git --git-dir="$remote" show "$branch:file")" == $'local\nfollow-up' ]]
+bash scripts/push.sh --branch "$branch" | grep 'Already published'
 git -C "$src" switch -q main
 echo conflict > "$src/file"
 git -C "$src" commit -qam "Conflicting change"
 git -C "$src" push -q "$remote" main
+git -C "$src" switch -q workemail/planning
+echo later >> "$src/file"
+git -C "$src" commit -qam "Unrelated follow-up"
+git -C "$src" bundle create "$root/files/workemail-planning.bundle" HEAD workemail/planning release-base
 if bash scripts/push.sh > "$root/conflict" 2>&1; then exit 1; fi
 grep 'Nothing pushed' "$root/conflict"
 cat > "$root/bin/npm" <<'STUB'
