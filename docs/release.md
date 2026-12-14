@@ -23,3 +23,7 @@ The build and release jobs use macOS ARM runners to match the initial offline lo
 ## Recovery
 
 A smoke-test failure can occur after a release is live. Inspect the release logs and TLS status. For a broken release, restore the previous healthy version of workemail-site in Cloudflare Workers deployments. Revert the faulty change through a pull request so future releases retain the fix. Check out the restored revision before rerunning the smoke test. For the very first launch, if no previous version exists, disable the new custom domain and restore its prior DNS state. Do not touch mailbox records.
+
+## Read-only release audit
+
+Run `bash scripts/verify-release.sh` from a machine with GitHub CLI access. It compares the live site to the local public files and checks the current push runs for the initial release branch and main. The initial release branch should skip publishing. Main must pass both checks and publishing. A manual Wrangler deployment by itself does not confirm GitHub automation. This first-launch audit expects both branches to exist.
