@@ -10,3 +10,8 @@ next-env.d.ts
 *.bundle
 .DS_Store
 .idea/
+AGENTS.md
+TODO.md
+AGENTS.private.md
+TODO.private.md
+WE-36.patch
