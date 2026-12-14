@@ -35,6 +35,35 @@ jobs:
       - run: npm run site:check
       - run: npm run db:local
 
+  database:
+    name: PostgreSQL grant contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: workemail_test
+          POSTGRES_PASSWORD: workemail_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d workemail_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.19.0'
+          package-manager-cache: false
+      - run: node --test tests/lockfile.test.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run test:postgres
+        env:
+          WORKEMAIL_TEST_POSTGRES_URL: postgres://postgres:workemail_ci@127.0.0.1:5432/workemail_test
+
   browser:
     name: Homepage desktop and mobile
     runs-on: ubuntu-24.04
@@ -55,7 +84,7 @@ jobs:
 
   release_config:
     name: Check deployment configuration
-    needs: [verify, browser]
+    needs: [verify, browser, database]
     if: >-
       github.repository == 'chaudharyarslan/workemail' &&
       github.event_name == 'workflow_dispatch' &&
@@ -85,7 +114,7 @@ jobs:
 
   publish:
     name: Publish workemail.dev
-    needs: [verify, browser, release_config]
+    needs: [verify, browser, database, release_config]
     if: needs.release_config.outputs.enabled == 'true'
     runs-on: macos-15
     timeout-minutes: 12

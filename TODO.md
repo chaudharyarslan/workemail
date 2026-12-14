@@ -23,7 +23,7 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 - [ ] **WE-R5** Supersede WE-R4 with two deployment modes and an explicit upgrade. Check storage isolation and rollback instructions.
 - [ ] **WE-26** Bootstrap web, Worker, storage contracts and local preview. Test build, migration constraints, API and invalid configurations. Roll back by reverting the scaffold commit.
 
-- [ ] **WE-27** After WE-26, add Drizzle schemas and adapters. Verify generated migrations against both SQL dialects and run the same grant tests on both backends.
+- [ ] **WE-27** After WE-26, add Drizzle schemas and adapters. Verify generated migrations against both SQL dialects and run the same grant tests on both backends. Schemas, adapters and [test instructions](packages/database/README.md) are in place. Confirm the locked install and PostgreSQL grant contract in Actions before closing.
 - [ ] **WE-28** After WE-26, refresh the lockfile online, audit dependencies, verify npm ci on Linux and macOS and validate local Wrangler bindings.
 
 - [ ] **WE-29** Publishable homepage. Check sample interactions, mobile layout, links and public asset isolation. Revert the site commit to roll back.
