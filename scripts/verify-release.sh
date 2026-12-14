@@ -36,6 +36,7 @@ gh api "repos/$repo/actions/runs/$run/jobs?filter=latest" | node --input-type=mo
     const expected = {
       "Tests and production builds": "success",
       "Homepage desktop and mobile": "success",
+      "PostgreSQL grant contract": "success",
       "Publish workemail.dev": "skipped"
     };
     for (const [name, want] of Object.entries(expected)) {
