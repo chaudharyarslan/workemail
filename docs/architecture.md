@@ -33,8 +33,10 @@ At bootstrap check current stable tags and peer ranges, build in workerd and pin
 
 ### Receive
 
+The scaffold's receive storage contract is local-only. No Email Routing handler or inbound route is deployed; enable routing only after retry-key and MIME-scanning tests pass.
+
 1. Configure explicit [Email Routing](https://developers.cloudflare.com/email-service/get-started/route-emails/) rules to an Email Worker. Route by envelope recipient. Default catch-all off. Document that [sender authentication](https://developers.cloudflare.com/changelog/post/2025-06-30-mail-authentication/) can prevent delivery before the Worker runs.
-2. Stream raw MIME to private R2 under an opaque key. Record mailbox, object key, receipt time and processing state in D1 before success. Use a bounded replay window keyed by mailbox, envelope and payload digest. Never trust Message-ID alone. For transient persistence failures [propagate the error](https://developers.cloudflare.com/workers/runtime-apis/handlers/email/). Clean up orphaned objects after reconciliation.
+2. Stream raw MIME to private R2 under an opaque key. Record mailbox, object key, receipt time and processing state in D1 before success. Store the raw SHA-256 for integrity only. Provider retry deduplication must use a bounded, recipient-scoped fingerprint over parsed stable content; do not hash raw MIME because transport-added headers can change, and never trust Message-ID alone. Stable internal receipt IDs make queue/index replays idempotent. Keep routing disabled until provider retry behavior has acceptance tests. For transient persistence failures [propagate the error](https://developers.cloudflare.com/workers/runtime-apis/handlers/email/). Clean up orphaned objects after reconciliation.
 3. Enqueue the receipt ID. A scheduled sweep recovers unqueued records. [Queues may redeliver](https://developers.cloudflare.com/queues/reference/delivery-guarantees/), so claim jobs conditionally and enforce unique receipt-to-message mapping. Parse MIME under size and nesting limits. Quarantine failures. Index headers and object references in D1. Preserve the original R2 object through retries and notify readers after commit.
 4. Enforce the [25 MiB total inbound limit](https://developers.cloudflare.com/email-service/platform/limits/). Test encoded messages at the boundary. Start with 10 MiB combined outgoing attachments and enforce the transport's encoded size limit too.
 
@@ -69,6 +71,8 @@ After validation, expose [client listeners](https://stalw.art/docs/server/client
 ## Boundaries and operations
 
 Proposed layout is `apps/web`, `apps/worker`, `packages/core`, `packages/adapters`, `migrations` and `tests/fixtures`. Keep identity, object storage, job dispatch and transport behind interfaces. App-owned data remains exportable independent of Stalwart.
+
+Follow [the pilot operations plan](operations.md) for test-domain setup, budget monitoring, account recovery, backups and DNS rollback. It is a checklist only; it does not provision resources or authorize DNS changes.
 
 - Index grants by member and mailbox, jobs by state and next attempt. Scope thread references, drafts, search, attachments and exports to authorized mailboxes. Recheck grants on socket events and disconnect on revocation. Reject cross-origin mutations and disable alternate public Worker URLs.
 - Sanitize HTML with an allowlist, isolate in a scriptless sandbox with restrictive CSP and block remote content by default. Evaluate a managed malware scanner with approved data handling. Block downloads until scanning succeeds. Quarantine pending or failed scans. Serve authorized downloads as attachments with nosniff.
