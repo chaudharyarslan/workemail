@@ -1,0 +1,11 @@
+{
+  "name": "@workemail/worker",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "hono": "4.13.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20260904.1"
+  }
+}

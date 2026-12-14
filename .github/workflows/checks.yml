@@ -1,0 +1,93 @@
+name: WorkEmail
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  verify:
+    name: Tests and production builds
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.19.0'
+          package-manager-cache: false
+      - run: node --test tests/lockfile.test.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - run: bash tests/release-history.sh
+      - run: npm run worker:check
+      - run: npm run site:check
+      - run: npm run db:local
+
+  browser:
+    name: Homepage desktop and mobile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.19.0'
+          package-manager-cache: false
+      - name: Check interactions in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          cp scripts/site-browser.mjs "$RUNNER_TEMP/browser/"
+          node "$RUNNER_TEMP/browser/site-browser.mjs"
+
+  publish:
+    name: Publish workemail.dev
+    needs: [verify, browser]
+    if: >-
+      github.repository == 'chaudharyarslan/workemail' &&
+      github.event_name != 'pull_request' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: macos-15
+    timeout-minutes: 12
+    concurrency:
+      group: workemail-site-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://workemail.dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238
+        with:
+          node-version: '22.19.0'
+          package-manager-cache: false
+      - run: node --test tests/lockfile.test.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Reject superseded releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)
+          test "$current" = "$GITHUB_SHA"
+      - name: Publish only public assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set the production account ID variable}"
+          : "${CLOUDFLARE_API_TOKEN:?Set the production API token secret}"
+          ./node_modules/.bin/wrangler deploy --config apps/site/wrangler.jsonc
+      - run: npm run site:smoke
