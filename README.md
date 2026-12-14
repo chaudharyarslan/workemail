@@ -38,11 +38,10 @@ For a fresh Worker preview run `npm run build`, `npm run db:local`, then `npm ru
 - `apps/web` contains the Next.js App Router UI. `apps/worker` serves static assets and the Hono API.
 - `packages/core` validates provider combinations. `packages/database` holds the mailbox repository and separate D1 and PostgreSQL starter schemas. The [Drizzle adapters](packages/database/README.md) share mailbox grant tests. The Worker uses D1.
 - Cloudflare mode uses D1 and R2. Full Server mode is planned and returns HTTP 503 until implemented. Changing settings cannot migrate data. Follow the explicit upgrade design in [architecture](docs/architecture.md).
-- Use the [task workflow](TODO.md) for each change. Keep secrets, real messages and local Wrangler state out of commits.
+- Keep secrets, real messages and local Wrangler state out of commits.
 
 ## Project documents
 
-- [Task checklist and per-task delivery workflow](TODO.md)
 - [Product requirements and release criteria](docs/product.md)
 - [Competitor research and product decisions](docs/research.md)
 - [Technology stack, mail flow and operating costs](docs/architecture.md)

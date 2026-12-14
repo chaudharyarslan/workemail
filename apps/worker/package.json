@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "hono": "4.13.5"
+    "hono": "^4.13.26"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20260904.1"
