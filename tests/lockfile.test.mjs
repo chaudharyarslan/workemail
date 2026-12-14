@@ -12,10 +12,11 @@ test("installed dependencies have versions, including optional platform binaries
 });
 
 test("esbuild and workerd platform packages match their parent versions", () => {
-  for (const parent of ["node_modules/esbuild", "node_modules/workerd"]) {
+  for (const parent of Object.keys(packages).filter(path => /node_modules\/(esbuild|workerd)$/.test(path))) {
     const { optionalDependencies } = packages[parent];
     for (const [name, version] of Object.entries(optionalDependencies)) {
-      const entry = packages[parent + "/node_modules/" + name] ?? packages["node_modules/" + name];
+      const entry = packages[parent + "/node_modules/" + name] ?? packages[parent.slice(0, parent.lastIndexOf("/") + 1) + name]
+        ?? packages["node_modules/" + name];
       assert.equal(entry?.version, version, name);
       assert.ok(entry.integrity && entry.resolved, name + " is missing registry metadata");
     }
