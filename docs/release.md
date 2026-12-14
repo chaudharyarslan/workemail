@@ -8,9 +8,10 @@ Only the maintainer pushes, merges or deploys. The assistant tests and commits l
 
 1. Run `bash scripts/push.sh`. It clones GitHub main in a temporary directory and applies the committed handoff from `workemail-planning.bundle`. In a normal checkout without a bundle it uses local HEAD. It never stages workspace edits or force-pushes. A conflict stops the push. Replaying commits can change their IDs.
 2. Open the printed compare link. Review the diff, create a PR and wait for the application, PostgreSQL and browser checks. Merge it. Finish one handoff before starting the next. Leave the bundle in place until it has been refreshed for the next change.
-3. For homepage releases only, run `bash scripts/deploy.sh --check` for an optional dry run. Both deployment commands clone GitHub main, install locked dependencies, run site tests and package the static assets.
-4. Run `bash scripts/deploy.sh --publish` after merge. It verifies main has not moved, uploads only the public site using your Wrangler login, then checks HTTPS assets, framing policy and API isolation. A failed smoke test may mean the upload already happened. See Recovery below.
-5. Optionally run `bash scripts/verify-release.sh` with authenticated GitHub CLI access to compare production against main and inspect the main push checks.
+3. For fixes to an open PR, keep the same review branch. Run `bash scripts/push.sh --branch workemail/<existing-branch>` to append only the new commits and fast-forward that branch. The script does not force-push and stops on conflicts.
+4. For homepage releases only, run `bash scripts/deploy.sh --check` for an optional dry run. Both deployment commands clone GitHub main, install locked dependencies, run site tests and package the static assets.
+5. Run `bash scripts/deploy.sh --publish` after merge. It verifies main has not moved, uploads only the public site using your Wrangler login, then checks HTTPS assets, framing policy and API isolation. A failed smoke test may mean the upload already happened. See Recovery below.
+6. Optionally run `bash scripts/verify-release.sh` with authenticated GitHub CLI access to compare production against main and inspect the main push checks.
 
 Do not use the old combined first-release command or apply the one-off WE-36 patch separately. The first handoff includes WE-36. GitHub Actions tests pushes and PRs without deploying. If production credentials are configured later, an explicit **Run workflow** on the default branch can also publish. Missing credentials defer that manual Actions deployment. The Mac scripts use local Wrangler authentication independently.
 
