@@ -70,6 +70,8 @@ After validation, expose [client listeners](https://stalw.art/docs/server/client
 
 Proposed layout is `apps/web`, `apps/worker`, `packages/core`, `packages/adapters`, `migrations` and `tests/fixtures`. Keep identity, object storage, job dispatch and transport behind interfaces. App-owned data remains exportable independent of Stalwart.
 
+Follow [the pilot operations plan](operations.md) for test-domain setup, budget monitoring, account recovery, backups and DNS rollback. It is a checklist only; it does not provision resources or authorize DNS changes.
+
 - Index grants by member and mailbox, jobs by state and next attempt. Scope thread references, drafts, search, attachments and exports to authorized mailboxes. Recheck grants on socket events and disconnect on revocation. Reject cross-origin mutations and disable alternate public Worker URLs.
 - Sanitize HTML with an allowlist, isolate in a scriptless sandbox with restrictive CSP and block remote content by default. Evaluate a managed malware scanner with approved data handling. Block downloads until scanning succeeds. Quarantine pending or failed scans. Serve authorized downloads as attachments with nosniff.
 - Store secrets in Worker secrets. Log opaque IDs, timing and outcomes only. Audit administrative changes. Back up identity configuration, D1 and referenced R2 objects together daily to separately controlled encrypted storage, retain 30 days, reconcile deletion records on restore. Pilot recovery targets are 24 hours of potential data loss and four hours to restore.
