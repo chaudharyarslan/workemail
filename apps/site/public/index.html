@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WorkEmail — Team email on your own domain</title>
+  <meta name="description" content="Explore WorkEmail, a self-hostable email workspace in development for small teams. Try a shared inbox with sample mail and see the Cloudflare and server roadmap.">
+  <link rel="canonical" href="https://workemail.dev/">
+  <meta property="og:title" content="WorkEmail — Team email on your own domain">
+  <meta property="og:description" content="Try a shared inbox and see how WorkEmail plans to bring business email to infrastructure you control.">
+  <meta property="og:url" content="https://workemail.dev/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="preview.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="mark.svg" width="36" height="36" alt="">WorkEmail</a>
+  <nav aria-label="Main"><a href="#preview">Inbox preview</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a></nav>
+  <a class="source" href="https://github.com/chaudharyarslan/workemail">GitHub ↗</a>
+</header>
+<main id="main">
+  <section class="intro">
+    <div class="hero wrap">
+      <a class="badge" href="#roadmap"><span></span> Developer preview · See the roadmap →</a>
+      <h1>Team email.<br><em>Your domain.</em></h1>
+      <p>Give everyone a private inbox and share addresses like <strong>support@</strong> without sharing passwords. WorkEmail is building this for teams that want to host their own mail.</p>
+      <div class="actions"><a class="button" href="#preview">Try the inbox <span>↓</span></a><a href="#hosting">How hosting works →</a></div>
+    </div>
+    <div class="wrap" id="preview">
+      <div class="window">
+        <div class="toolbar"><span class="dots" aria-hidden="true">● ● ●</span><span>Northwind Studio</span><small>Sample inbox</small></div>
+        <div class="mail">
+          <aside>
+            <div class="brand"><img src="mark.svg" width="26" height="26" alt="">WorkEmail</div>
+            <small>Mailboxes</small>
+            <button data-box="me" aria-pressed="false">Personal</button>
+            <button data-box="team" aria-pressed="true">Support <span>3</span></button>
+            <button data-box="mine" aria-pressed="false">Assigned to me</button>
+          </aside>
+          <div class="threads">
+            <strong id="folder">Support</strong>
+            <div id="list"></div>
+          </div>
+          <article aria-live="polite">
+            <div class="status"><span id="owner">Unassigned</span><button id="assign">Assign to me</button></div>
+            <h2 id="subject">Moving our launch to Thursday</h2>
+            <div class="byline"><b id="avatar">NB</b><div><strong id="from">Nora Bell</strong><br><span id="address">To support@example.com</span></div></div>
+            <p id="message">Hi team, could we move our launch review to Thursday morning? Would 10 am Pacific work?</p>
+            <div class="note" id="note"><strong>Internal note · Alex</strong><br><span id="context">I can join at 10. Please confirm with Nora.</span></div>
+          </article>
+        </div>
+      </div>
+      <p class="caption">Select a conversation and assign it to yourself. This demo uses fictional mail and resets on reload.</p>
+    </div>
+  </section>
+  <section class="wrap section" id="roadmap">
+    <div class="kicker">Product roadmap</div>
+    <h2>From a working demo<br>to a working mailbox.</h2>
+    <div class="steps">
+      <div><small>01 &nbsp; / &nbsp; Today</small><h3>Explore the inbox</h3><p>Try a handoff above. The local app also lets you search, star, archive and draft replies with sample messages.</p></div>
+      <div><small>02 &nbsp; / &nbsp; Next</small><h3>Bring a domain</h3><p>We’re planning a pilot for private mailboxes, team permissions and sending and receiving real mail on a test domain.</p></div>
+      <div><small>03 &nbsp; / &nbsp; Later</small><h3>Use your mail app</h3><p>IMAP and SMTP support will let teams connect desktop and mobile clients. Calendar, booking and file sharing are also on the roadmap.</p></div>
+    </div>
+  </section>
+  <section id="hosting">
+    <div class="wrap section">
+      <div class="kicker">Planned deployment options</div>
+      <h2>Choose where your mail lives.</h2>
+      <div class="modes">
+        <div><h3>Cloudflare</h3><p>Start in your Cloudflare account. Workers will run the app, D1 will hold mailbox records and R2 will store messages and files. External mail will need an approved sending service.</p></div>
+        <div><h3>Full Server</h3><p>When you need native mail clients, move to PostgreSQL and Stalwart on a server you manage. The upgrade plan includes backups, message checks and rollback.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="faq">
+    <h2>Common questions</h2>
+    <details><summary>Can I sign up for email today?</summary><p>WorkEmail is in development. The preview works without signing up and cannot receive or send real email. Keep your current mail provider and DNS settings.</p></details>
+    <details><summary>Does this demo collect my email?</summary><p>No email address or login is required. The inbox runs in your browser with fictional messages. Selections and assignments disappear when you refresh.</p></details>
+    <details><summary>How can I follow development?</summary><p>Visit the <a href="https://github.com/chaudharyarslan/workemail">WorkEmail repository</a> for setup instructions and the development checklist.</p></details>
+  </section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" width="28" height="28" alt="">WorkEmail</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

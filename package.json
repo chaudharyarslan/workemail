@@ -1,0 +1,30 @@
+{
+  "name": "workemail",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @workemail/web",
+    "build": "npm run build -w @workemail/web",
+    "typecheck": "tsc -p apps/web && tsc -p apps/worker",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs && python3 tests/check_docs.py",
+    "check": "npm test && npm run typecheck && npm run build",
+    "preview": "npm run build && wrangler dev --config apps/worker/wrangler.jsonc --local",
+    "db:local": "wrangler d1 migrations apply DB --local --config apps/worker/wrangler.jsonc",
+    "worker:check": "wrangler deploy --dry-run --config apps/worker/wrangler.jsonc",
+    "site:check": "wrangler deploy --dry-run --config apps/site/wrangler.jsonc",
+    "site:dev": "wrangler dev --local --config apps/site/wrangler.jsonc",
+    "site:smoke": "node scripts/site-smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.5",
+    "typescript": "5.9.3",
+    "wrangler": "4.129.0"
+  }
+}
