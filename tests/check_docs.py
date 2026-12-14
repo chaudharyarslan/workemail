@@ -43,3 +43,9 @@ print("Pilot operations plan and recovery safeguards passed")
 assert "No Email Routing handler or inbound route is deployed" in architecture
 assert "do not hash raw MIME" in architecture
 print("Inbound email remains gated on retry and scanning safeguards")
+
+delivery_review = (root / "docs/research.md").read_text().split("## Managed delivery review")[1]
+for requirement in ("Cloudflare Email Service", "Postmark", "Mailgun / Sinch Email", "Amazon SES",
+                   "no managed provider is approved", "No messages were sent"):
+    assert requirement in delivery_review, f"Missing delivery review finding: {requirement}"
+print("Human email delivery provider decision remains gated")
