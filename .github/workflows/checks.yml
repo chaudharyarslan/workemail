@@ -28,6 +28,7 @@ jobs:
       - run: node --test tests/lockfile.test.mjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check
+      - run: ruby tests/deployment-gate.rb
       - run: bash tests/release-history.sh
       - run: npm run worker:check
       - run: npm run site:check
@@ -51,13 +52,40 @@ jobs:
           cp scripts/site-browser.mjs "$RUNNER_TEMP/browser/"
           node "$RUNNER_TEMP/browser/site-browser.mjs"
 
-  publish:
-    name: Publish workemail.dev
+  release_config:
+    name: Check deployment configuration
     needs: [verify, browser]
     if: >-
       github.repository == 'chaudharyarslan/workemail' &&
       github.event_name != 'pull_request' &&
       github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    environment:
+      name: production
+      deployment: false
+    outputs:
+      enabled: ${{ steps.config.outputs.enabled }}
+    steps:
+      - id: config
+        name: Check Cloudflare settings
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_ACCOUNT: ${{ vars.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [[ "$HAS_TOKEN" == true && "$HAS_ACCOUNT" == true ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deployment deferred
+        if: steps.config.outputs.enabled == 'false'
+        run: echo "Deployment deferred until both Cloudflare settings are present." >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Publish workemail.dev
+    needs: [verify, browser, release_config]
+    if: needs.release_config.outputs.enabled == 'true'
     runs-on: macos-15
     timeout-minutes: 12
     concurrency:

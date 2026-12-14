@@ -31,10 +31,14 @@ for branch in workemail/initial-release main; do
   gh api "repos/$repo/actions/runs/$run/jobs?filter=latest" | node --input-type=module -e '
     import { readFileSync } from "node:fs";
     const jobs = JSON.parse(readFileSync(0,"utf8")).jobs;
+    const gate = jobs.find(j => j.name === "Check deployment configuration");
+    const deferred = process.argv[1] === "main" && gate?.conclusion === "success" &&
+      gate.steps?.some(s => s.name === "Deployment deferred" && s.conclusion === "success");
+    if (deferred) console.log("Automated release deferred. No deployment expected.");
     const expected = {
       "Tests and production builds": "success",
       "Homepage desktop and mobile": "success",
-      "Publish workemail.dev": process.argv[1] === "main" ? "success" : "skipped"
+      "Publish workemail.dev": process.argv[1] === "main" && !deferred ? "success" : "skipped"
     };
     for (const [name, want] of Object.entries(expected)) {
       const job = jobs.find(j => j.name === name);
