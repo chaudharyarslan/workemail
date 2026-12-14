@@ -4,6 +4,10 @@ An open-source workspace for small teams that want to run business email on thei
 
 **Development scaffold · December 2026** — Start with one organization per Cloudflare deployment using Workers, D1 and R2 without a VPS. Full Server mode adds a VPS, PostgreSQL and Stalwart through an explicit deployment migration. The post-pilot roadmap requires both IMAP mailbox sync and authenticated SMTP submission for desktop and mobile clients. Calendar, booking and file sharing follow mail. No production mail service is included yet.
 
+## Maintainer commands
+
+Run `bash scripts/push.sh` to publish committed changes to a review branch. Merge the PR after checks pass. To release the homepage from GitHub main, run `bash scripts/deploy.sh --publish`. See the [release guide](docs/release.md) for the dry run and recovery steps.
+
 ## Public homepage
 
 [Open the site preview](apps/site/public/index.html) or run `npm run site:dev`. The [release guide](docs/release.md) describes the GitHub Actions checks, production settings, HTTPS verification and rollback. Only the static homepage is eligible for public release.

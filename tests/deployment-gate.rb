@@ -5,7 +5,7 @@ require "tempfile"
 jobs = YAML.load_file(".github/workflows/checks.yml").fetch("jobs")
 gate = jobs.fetch("release_config")
 raise unless gate.fetch("environment").fetch("deployment") == false
-raise unless gate.fetch("if").include?("github.event_name != 'pull_request'")
+raise unless gate.fetch("if").include?("github.event_name == 'workflow_dispatch'")
 raise unless gate.fetch("if").include?("github.event.repository.default_branch")
 raise unless jobs.fetch("publish").fetch("needs").sort == %w[browser release_config verify]
 raise unless jobs.fetch("publish").fetch("if") == "needs.release_config.outputs.enabled == 'true'"
