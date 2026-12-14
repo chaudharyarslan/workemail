@@ -16,6 +16,9 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs && python3 tests/check_docs.py",
     "check": "npm test && npm run typecheck && npm run build",
     "preview": "npm run build && wrangler dev --config apps/worker/wrangler.jsonc --local",
+    "test:postgres": "node --experimental-strip-types --test tests/database/postgres.test.mjs",
+    "db:export:d1": "drizzle-kit export --dialect=sqlite --schema=packages/database/schema/d1.ts",
+    "db:export:postgres": "drizzle-kit export --dialect=postgresql --schema=packages/database/schema/postgres.ts",
     "db:local": "wrangler d1 migrations apply DB --local --config apps/worker/wrangler.jsonc",
     "worker:check": "wrangler deploy --dry-run --config apps/worker/wrangler.jsonc",
     "site:check": "wrangler deploy --dry-run --config apps/site/wrangler.jsonc",
@@ -25,6 +28,11 @@
   "devDependencies": {
     "@types/node": "24.13.5",
     "typescript": "5.9.3",
-    "wrangler": "4.129.0"
+    "wrangler": "4.129.0",
+    "drizzle-kit": "0.31.8"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "postgres": "3.4.8"
   }
 }
