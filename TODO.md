@@ -37,6 +37,8 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 
 - [ ] **WE-35** Repair the 29 incomplete optional packages and validate the lockfile before npm ci. Reproduce the old failure, run a clean install and verify PR checks before closing.
 
+- [ ] **WE-36** Keep CI required while Cloudflare settings are pending. Test both missing, each missing and both present. Verify intentional deferral on main and revert the gate if it misclassifies real failures.
+
 ## Feasibility before architecture approval
 
 | Done | ID | Needs | Scope and test to pass |
