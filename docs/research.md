@@ -33,3 +33,18 @@ Evidence comes from published configuration, project READMEs and technical docum
 ### Decision criteria
 
 Start on Cloudflare without a VPS. [Stalwart’s storage matrix](https://stalw.art/docs/storage/backends/) supports PostgreSQL and does not list D1. The accepted [deployment decision](architecture.md) trades a one-time upgrade migration for simpler operation in each mode.
+
+## Managed delivery review · 13 December 2026
+
+This review checks published terms for outbound mail written by a WorkEmail user to another person. It does not approve a provider or replace a provider's written answer for this exact use case.
+
+| Provider | Published boundary | WorkEmail result |
+| --- | --- | --- |
+| [Cloudflare Email Service](https://developers.cloudflare.com/email-service/reference/faq/) | Email Sending is for transactional mail only. | Use for account notices such as invitations; do not route human correspondence through it. |
+| [Postmark](https://postmarkapp.com/support/article/804-what-are-transactional-emails) | Transactional messages are unique, one-to-one, expected by the recipient, and usually user-triggered. Eligibility depends on the application and message. | Ask Postmark to confirm that customer-authored correspondence from a multi-tenant WorkEmail service qualifies before testing. |
+| [Mailgun / Sinch Email](https://www.mailgun.com/legal/aup/) | Non-transactional email requires explicit, provable recipient consent; the AUP also requires a privacy-policy link in each email. | Do not assume ordinary mailbox correspondence is covered. Obtain written approval for this model first. |
+| [Amazon SES](https://aws.amazon.com/aup/) | The AUP prohibits unsolicited mass email. SES requires verified sender identities; its terms allow email content to be stored or scanned for security and abuse controls. | Most plausible API candidate for evaluation, but published terms do not expressly approve this multi-tenant, user-to-user product model. Request written confirmation and review data handling before selecting it. |
+
+**Decision:** no managed provider is approved for human correspondence yet. Keep external sending disabled and retain drafts. Cloudflare Email Sending remains suitable for transactional WorkEmail notifications. Do not enable a provider based only on its HTTP API or the absence of an explicit prohibition.
+
+**Before live testing:** obtain provider approval for customer-authored email and delegated sender domains; use a test subdomain, verified recipients controlled by the maintainer, and an explicitly authorized test window. Exercise same-tenant delivery, external delivery, Bcc privacy, SPF/DKIM/DMARC headers, per-recipient bounce correlation, provider acceptance followed by a lost response, and reconciliation before retry. Never retry an ambiguous submission until its provider status or idempotency behavior is known. No messages were sent during this review.
