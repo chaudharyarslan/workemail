@@ -33,6 +33,8 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 
 - [ ] **WE-33** Import offline history in the remote Git object format. Verify SHA-1 and SHA-256 remotes, file contents and preservation of existing branches. Stop before deployment on mismatch.
 
+- [ ] **WE-34** Verify release jobs and deployed assets independently. Use SHA-256 compatible checkout. Confirm failed, absent and skipped checks do not pass. Revert the workflow change if runner compatibility fails.
+
 ## Feasibility before architecture approval
 
 | Done | ID | Needs | Scope and test to pass |
