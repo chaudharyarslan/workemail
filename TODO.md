@@ -35,6 +35,8 @@ Start with [requirements](docs/product.md), [research](docs/research.md), [propo
 
 - [ ] **WE-34** Verify release jobs and deployed assets independently. Use SHA-256 compatible checkout. Confirm failed, absent and skipped checks do not pass. Revert the workflow change if runner compatibility fails.
 
+- [ ] **WE-35** Repair the 29 incomplete optional packages and validate the lockfile before npm ci. Reproduce the old failure, run a clean install and verify PR checks before closing.
+
 ## Feasibility before architecture approval
 
 | Done | ID | Needs | Scope and test to pass |

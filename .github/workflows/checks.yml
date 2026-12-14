@@ -25,6 +25,7 @@ jobs:
         with:
           node-version: '22.19.0'
           package-manager-cache: false
+      - run: node --test tests/lockfile.test.mjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check
       - run: bash tests/release-history.sh
@@ -73,6 +74,7 @@ jobs:
         with:
           node-version: '22.19.0'
           package-manager-cache: false
+      - run: node --test tests/lockfile.test.mjs
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Reject superseded releases
         env:
