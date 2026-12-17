@@ -19,6 +19,8 @@ small,time,.preview,.team { font-size:13px; color:var(--muted) }
 small,time { margin-left:auto }
 .team { margin:25px 10px 12px }
 .theme { margin-top:auto }
+.preview-link { color:var(--accent); padding:10px; border-radius:9px; font-weight:600; text-decoration:none }
+.preview-link:hover { background:var(--line) }
 header { padding:12px 18px; min-height:72px; border-bottom:1px solid var(--line); flex-wrap:wrap }
 h2 { margin:0; letter-spacing:-.5px }
 label { margin:16px; background:var(--side); padding:0 12px; border-radius:10px; border:1px solid var(--line) }
@@ -36,6 +38,69 @@ i { font-style:normal; font-weight:650; border-radius:50%; padding:12px }
 textarea { display:block; resize:vertical; width:100%; min-height:110px; margin:10px 0; font-size:16px }
 section p { text-align:center }
 .back { display:none }
+.workspace-preview { min-height:100dvh; background:#f5f8f7; color:#18312e; font-family:system-ui,sans-serif }
+.workspace-header { min-height:72px; padding:0 clamp(20px,6vw,88px); display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #dce8e4; background:#fff; color:#526762; font-size:13px }
+.workspace-brand { color:#075c50; font-size:20px; font-weight:750; letter-spacing:-.6px; text-decoration:none }
+.workspace-content { width:min(620px,calc(100% - 36px)); margin:clamp(64px,12vh,130px) auto 0; display:block; overflow:visible; border:0 }
+.workspace-eyebrow { color:#087565; font-size:12px; font-weight:700; letter-spacing:1.6px }
+.workspace-content h1 { margin:12px 0; font-size:clamp(34px,6vw,52px); letter-spacing:-2px }
+.workspace-intro { color:#526762; font-size:17px }
+.workspace-card { margin:34px 0 22px; padding:26px; border:1px solid #dce8e4; border-radius:16px; background:#fff; box-shadow:0 14px 44px #193a3210 }
+.workspace-card h2 { margin:0 0 8px; font-size:19px }
+.workspace-card p { margin:4px 0 12px; color:#526762 }
+.workspace-card small { color:#526762 }
+.workspace-card .workspace-member { font-size:14px }
+.workspace-mailboxes { list-style:none; margin:20px 0 0; padding:0 }
+.workspace-mailboxes li { display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; padding:14px 0; border-top:1px solid #e4ece9 }
+.workspace-mailboxes li span { font-weight:650 }
+.workspace-mailboxes li small { margin-left:auto }
+.workspace-back { color:#087565; font-weight:650; text-decoration:none }
+.workspace-back:hover { text-decoration:underline }
+.workspace-links { display:flex; flex-wrap:wrap; gap:18px }
+.setup-page { min-height:100dvh; background:#f5f8f7; color:#18312e; font-family:system-ui,sans-serif }
+.setup-topbar { min-height:72px; padding:0 clamp(18px,5vw,76px); display:flex; align-items:center; gap:22px; border-bottom:1px solid #dce8e4; background:#fff; color:#526762; font-size:13px }
+.setup-brand { color:#075c50; font-size:20px; font-weight:750; letter-spacing:-.6px; text-decoration:none }
+.setup-back { margin-left:auto; color:#087565; font-weight:600; text-decoration:none }
+.setup-main { width:min(760px,calc(100% - 32px)); height:auto; margin:58px auto 90px; display:block; overflow:visible; border:0; background:transparent; grid-template-columns:none }
+.setup-eyebrow,.setup-step { color:#087565; font-size:11px; font-weight:750; letter-spacing:1.4px }
+.setup-main h1 { margin:8px 0 6px; font-size:clamp(34px,6vw,48px); letter-spacing:-1.8px }
+.setup-lede { color:#526762; font-size:16px; margin:0 0 28px }
+.setup-card { overflow:visible; margin:18px 0; padding:24px clamp(18px,4vw,30px); border:1px solid #dce8e4; border-radius:16px; background:#fff; box-shadow:0 12px 38px #193a3208 }
+.setup-card h2 { margin:5px 0 8px; font-size:20px; letter-spacing:-.4px }
+.setup-card p { margin:8px 0 16px; color:#526762; text-align:left; font-size:14px }
+.setup-security { border-left:4px solid #0a7464 }
+.setup-form { display:flex; align-items:end; gap:12px; margin-top:16px }
+.setup-form label,.setup-org-picker { flex:1; display:grid; gap:7px; margin:0; color:#314b46; font-size:13px; font-weight:650 }
+.setup-form input,.setup-form select,.setup-org-picker select { width:100%; min-height:46px; padding:10px 12px; border:1px solid #cddbd6; border-radius:9px; background:white; color:#18312e; font:inherit }
+.setup-form button,.setup-secondary { min-height:46px; padding:10px 16px; border-radius:9px; background:#07665a; color:#fff; font:inherit; font-weight:650 }
+.setup-form button:disabled,.setup-secondary:disabled { opacity:.55; cursor:wait }
+.setup-org-picker { display:flex; align-items:center; margin:16px 0 }
+.setup-org-picker select { width:auto; min-width:220px }
+.setup-domain-heading { display:flex; align-items:center; justify-content:space-between; gap:14px }
+.setup-domain-heading h2 { overflow-wrap:anywhere }
+.setup-badge { flex:none; padding:6px 10px; border-radius:30px; font-size:12px; font-weight:650 }
+.setup-badge.ready { background:#e2f4e8; color:#176533 }
+.setup-badge.pending { background:#fff3d7; color:#78500b }
+.setup-record { margin:12px 0 18px; border:1px solid #e2ebe7; border-radius:10px; overflow:hidden }
+.setup-record div { display:grid; grid-template-columns:105px minmax(0,1fr); gap:12px; padding:11px 13px; border-bottom:1px solid #e2ebe7 }
+.setup-record div:last-child { border-bottom:0 }
+.setup-record dt { color:#526762; font-size:12px; font-weight:650 }
+.setup-record dd { min-width:0; margin:0; font-size:13px; overflow-wrap:anywhere }
+.setup-record code { display:block; color:#18312e; font-size:12px; overflow-wrap:anywhere }
+.setup-mailboxes { margin:20px 0; padding:16px; border:1px solid #e2ebe7; border-radius:10px; background:#fbfdfc }
+.setup-mailboxes h3 { margin:0 0 8px; font-size:15px }
+.setup-mailboxes p { margin:8px 0 }
+.setup-mailboxes ul { margin:8px 0 14px; padding-left:20px; color:#314b46; font-size:13px }
+.setup-mailboxes small { display:block; margin-top:10px; color:#526762 }
+.setup-secondary { min-height:40px; padding:7px 13px; border:1px solid #cddbd6; background:#fff; color:#07665a; cursor:pointer }
+.setup-dns-results { margin-top:22px; padding-top:17px; border-top:1px solid #e2ebe7 }
+.setup-dns-results h3 { margin:0; font-size:15px }
+.setup-dns-results .setup-record { margin-bottom:0 }
+.setup-warning { padding:10px 12px; border-radius:8px; background:#fff3d7; color:#684600 !important }
+.setup-gates > div { margin:18px 0; padding-left:13px; border-left:3px solid #d7e8e2 }
+.setup-gates b { color:#23423b }
+.setup-gates small { display:block; margin-top:16px; color:#526762 }
+.setup-message { width:min(760px,calc(100% - 32px)); margin:-62px auto 45px; padding:12px 15px; border-radius:9px; background:#e5f3ed; color:#214c41; text-align:left }
 @media(max-width:900px) {
   main { display:block; overflow:auto }
   nav { flex-direction:row; flex-wrap:wrap; align-items:center }
@@ -45,4 +110,15 @@ section p { text-align:center }
   .team,.theme span,article,[data-reading=true] nav,[data-reading=true] section { display:none }
   [data-reading=true] article,.back { display:block }
   header { padding:8px; gap:4px }
+  .workspace-header { padding:0 18px; min-height:64px }
+  .setup-topbar { min-height:64px; padding:0 16px; gap:10px }
+  .setup-topbar > span { display:none }
+  .setup-main { margin-top:38px }
+  .setup-form { align-items:stretch; flex-direction:column }
+  .setup-form button { width:100% }
+  .setup-record div { grid-template-columns:78px minmax(0,1fr); gap:8px }
+  .setup-org-picker { align-items:stretch; flex-direction:column }
+  .setup-org-picker select { width:100% }
+  .setup-domain-heading { align-items:flex-start; flex-direction:column }
+  .setup-message { margin-top:-55px }
 }
