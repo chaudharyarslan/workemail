@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "workemail",
+  "main": "apps/worker/src/index.ts",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./apps/web/out",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "DATABASE_PROVIDER": "d1",
+    "EMAIL_PROVIDER": "cloudflare",
+    "STORAGE_PROVIDER": "r2"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "workemail",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "./packages/database/migrations/d1"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "MAIL", "bucket_name": "workemail-mail" }
+  ]
+}

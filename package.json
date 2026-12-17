@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "npm run dev -w @workemail/web",
     "build": "npm run build -w @workemail/web",
+    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy",
     "typecheck": "tsc -p apps/web && tsc -p apps/worker && tsc -p apps/mail-worker",
     "test": "node --experimental-strip-types --test tests/*.test.mjs && python3 tests/check_docs.py",
     "check": "npm test && npm run typecheck && npm run build",
@@ -40,6 +41,19 @@
   "overrides": {
     "@esbuild-kit/core-utils": {
       "esbuild": "0.25.12"
+    }
+  },
+  "cloudflare": {
+    "bindings": {
+      "ACCESS_TEAM_DOMAIN": {
+        "description": "Cloudflare Access team domain, e.g. `https://your-team.cloudflareaccess.com`. Set after creating an Access application for this WorkEmail Worker."
+      },
+      "ACCESS_AUD": {
+        "description": "Audience tag from the Cloudflare Access application protecting this WorkEmail Worker."
+      },
+      "BOOTSTRAP_OWNER_EMAIL": {
+        "description": "Email address allowed to create the first WorkEmail organization. Remove this value after setup."
+      }
     }
   }
 }
