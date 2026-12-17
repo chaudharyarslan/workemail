@@ -1,4 +1,4 @@
-# Cloudflare web preview
+# Cloudflare app and domain setup
 
 ## What this preview proves
 
@@ -49,10 +49,10 @@ The managed setup requires the user's domain to be an active **full Cloudflare D
 4. In `/workspace/setup`, the admin adds a domain, connects Cloudflare, and types the exact domain to create the challenge TXT. WorkEmail verifies the record through Cloudflare's zone API and stores the verified state. Manual TXT/DNS verification remains available if the customer does not connect Cloudflare.
 5. Review the exact Cloudflare zone, current mail records, required routing records, and conflicts. Type the domain again to confirm enabling Email Routing. WorkEmail creates an exact-address Worker rule for each configured mailbox, then calls Cloudflare's Email Routing enable API. Cloudflare manages its MX, SPF, and DKIM records. Existing foreign MX, incompatible SPF, DKIM collisions, or a catch-all routing rule stop the operation. The flow re-reads provider state on retry and never deletes or edits a customer's existing record.
 
-Inbound routing activation also requires `INBOUND_EMAIL_WORKER_NAME` and `INBOUND_EMAIL_WORKER_READY=true`; set readiness only after the mail Worker is deployed and passes isolated receive, retry, queue, and malware-scanning checks. The readiness flag is intentionally unset in this repository while WE-41 remains open. The API checks the granted scope IDs before writes; Cloudflare still enforces account/zone access when each request runs. OAuth tokens are AES-GCM encrypted at rest and can be disconnected/revoked from the wizard.
+Inbound routing activation also requires `INBOUND_EMAIL_WORKER_NAME` and `INBOUND_EMAIL_WORKER_READY=true`. Keep readiness unset until the mail Worker passes isolated receive, retry, queue, and malware-scanning checks. The API checks granted scope IDs before writes, and Cloudflare enforces account and zone access on each request. OAuth tokens are AES-GCM encrypted at rest and can be disconnected or revoked from the wizard.
 
 Cloudflare Email Sending is separate and remains for transactional notifications only. The current Cloudflare documentation describes sending-domain onboarding in the dashboard; it does not document a public API to generate/onboard sending-domain DKIM keys. Do not synthesize DKIM values or install a `p=reject` DMARC policy without reviewing every sender. Human mailbox delivery still needs the approved Stalwart/VPS or another SMTP provider and its provider-specific SPF/DKIM configuration. [Cloudflare domain configuration](https://developers.cloudflare.com/email-service/configuration/domains/), [Email Sending FAQ](https://developers.cloudflare.com/email-service/reference/faq/).
 
-## Framework decision
+## Framework and build
 
-Pinned web versions are Next.js `16.5.1` and React `19.3.1`; the deployment adapter is Workers Static Assets, not an SSR adapter. Keep static export for this preview because it uses no server rendering. Cloudflare currently recommends evaluating vinext for new Next.js projects, but labels it beta. Revisit vinext or OpenNext only when a required dynamic Next.js feature justifies a separate compatibility and rollback test. The current build is the fallback if that evaluation fails.
+The web interface uses Next.js static export and Workers Static Assets, with the Hono API served on the same hostname. Keep the static deployment model while the workspace does not need server rendering. Review an adapter change separately if product requirements call for dynamic rendering.
