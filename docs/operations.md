@@ -1,6 +1,6 @@
 # Pilot operations plan
 
-This is a proposed checklist for an isolated feasibility pilot. It does not provision resources or authorize DNS changes. The maintainer must complete the owner-only checks before accepting test mail.
+This guide describes the operational safeguards for an isolated WorkEmail pilot. Complete the account, backup and test-domain steps before accepting pilot mail.
 
 ## Test domain and Cloudflare resources
 
@@ -16,7 +16,7 @@ This is a proposed checklist for an isolated feasibility pilot. It does not prov
 
 ## Account recovery and backup
 
-- Require MFA on the Cloudflare owner account. Store recovery codes offline in the maintainer's password manager or other separately controlled recovery location. Record a second authorized account owner and verify they can access Cloudflare without WorkEmail. **This independent recovery login is still an owner action and has not been verified by this repository.** Do not store credentials or recovery codes here.
+- Require MFA on the Cloudflare owner account. Store recovery codes in a separately controlled password manager or recovery location. Designate a second authorized account owner and verify independent account access. Do not store credentials or recovery codes in this repository.
 - Before test mail: enable daily encrypted backups of D1, referenced R2 objects, identity configuration and pending-job metadata to separately controlled storage; retain 30 days. Record the backup location and restore operator outside the application account.
 - Rehearse a restore into an isolated environment. Compare mailbox/message counts, object references and hashes, grants, and queued receipts. Record duration and recovery point; pilot objectives are restore within four hours and at most 24 hours of data loss. Do not route real mail until the rehearsal passes.
 

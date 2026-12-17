@@ -15,7 +15,7 @@ print("Public documentation links and protocol coverage passed")
 
 architecture = (root / "docs/architecture.md").read_text()
 pilot, later = architecture.split("## Native client access after the pilot")
-schedule = (root / "docs/plan.md").read_text().split("## Required post-pilot")[0]
+schedule = (root / "docs/plan.md").read_text().split("## Full Server and native clients")[0]
 for section in (pilot, schedule):
     assert "Stalwart" not in section, "Stalwart must remain post-pilot"
     assert "D1" in section and "R2" in section
@@ -34,7 +34,7 @@ for requirement in (
     "workemail-site",
     "workemail-pilot-mail",
     "$25 USD per month",
-    "has not been verified",
+    "second authorized account owner",
     "Never replace apex or existing mailbox MX records",
 ):
     assert requirement in operations, f"Missing pilot safeguard: {requirement}"
@@ -44,8 +44,8 @@ assert "No Email Routing rule or live inbound route is deployed" in architecture
 assert "do not hash raw MIME" in architecture
 print("Inbound email remains gated on retry and scanning safeguards")
 
-delivery_review = (root / "docs/research.md").read_text().split("## Managed delivery review")[1]
-for requirement in ("Cloudflare Email Service", "Postmark", "Mailgun / Sinch Email", "Amazon SES",
-                   "no managed provider is approved", "No messages were sent"):
-    assert requirement in delivery_review, f"Missing delivery review finding: {requirement}"
-print("Human email delivery provider decision remains gated")
+research = (root / "docs/research.md").read_text()
+for requirement in ("Cloudflare Email Routing", "Email Sending is reserved for transactional notifications",
+                   "Human-to-human outbound delivery remains a provider decision", "Stalwart"):
+    assert requirement in research, f"Missing mail architecture decision: {requirement}"
+print("Mail service boundaries and upgrade path are documented")

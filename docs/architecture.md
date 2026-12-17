@@ -1,6 +1,6 @@
 # WorkEmail architecture · accepted decision
 
-The pilot runs on Cloudflare without a VPS. Use D1 by default. Switch to PostgreSQL when enabling Full Server mode. Keep R2 available in both modes. See the [architecture review](research.md) and WE-06 feasibility tests.
+The pilot runs on Cloudflare without a VPS. Use D1 by default. Switch to PostgreSQL when enabling Full Server mode. Keep R2 available in both modes. See the [architecture decisions and references](research.md).
 
 ## Cloudflare mode
 
@@ -18,16 +18,13 @@ Persist stable folder IDs, per-folder UIDVALIDITY and monotonic UIDs, internal d
 
 | Layer | Selection | Reason |
 | --- | --- | --- |
-| Toolchain | [Node 26 LTS](https://nodejs.org/en/blog/release/v26.13.0), npm workspaces, [TypeScript 7.0](https://www.typescriptlang.org/) strict | Share request types and validation across UI and Workers. Node runs build tools. |
-| Web | Next.js App Router with [React](https://react.dev/versions), evaluated on [Cloudflare Workers](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/) | Use static export and Workers Static Assets with a same-origin Hono API. Require a separate decision before adding SSR. |
-| UI | [Tailwind CSS 4.3](https://tailwindcss.com/blog), Radix primitives, Lucide, TanStack Query | Accessible controls, shareable routes and explicit cache invalidation. |
-| API | Workers, Hono, Zod, Wrangler | Separate HTTP and mail deployments with shared application rules. Use generated binding types. |
-| Access | [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) and an external MFA identity provider | Validate JWT signature, issuer, audience and expiry. Link issuer and subject to an active member. Keep recovery independent of WorkEmail. |
-| Storage | D1 or PostgreSQL via Drizzle repositories, private R2 Standard | Mailbox and application state in D1, durable message content in R2. |
-| Jobs and presence | Queues, scheduled reconciliation, one [Durable Object](https://developers.cloudflare.com/durable-objects/best-practices/websockets/) per active shared mailbox | Move parsing out of the receive path. Push invalidations and short-lived typing indicators over WebSockets. |
-| Quality | Biome, Vitest with Workers runtime integration, Playwright, axe-core, GitHub Actions | Exercise real bindings in staging and verify browser flows on each release. |
-
-At bootstrap check current stable tags and peer ranges, build in workerd and pin the tested versions, lockfile and Workers compatibility date. Exclude prereleases from production unless explicitly approved after testing. These are documented release lines, not an installed dependency set.
+| Toolchain | Node.js 22.19+, npm workspaces, TypeScript 5.9 | Shared TypeScript packages and repeatable builds across the web app and Workers. |
+| Web | Next.js 16.5, React 19.3, static export and Workers Static Assets | A static workspace UI served alongside the same-origin Hono API. |
+| API | Cloudflare Workers, Hono 4, Wrangler 4 | The application API and inbound mail processor deploy independently. |
+| Access | Cloudflare Access with signed identity validation | The API checks identity, active membership and explicit mailbox grants. |
+| Storage | D1, R2 and Drizzle; PostgreSQL is planned for Full Server mode | Structured mailbox metadata stays separate from original message content. |
+| Inbound processing | Cloudflare Email Routing, a separate Worker, Queues and a private ClamAV Container | Receive and scan mail asynchronously; live routing requires pilot acceptance checks. |
+| Quality | Node test runner, TypeScript checks, Next.js production build and GitHub Actions | Validate core behavior and builds on each change. |
 
 ## Mail flows
 
@@ -71,9 +68,9 @@ After validation, expose [client listeners](https://stalw.art/docs/server/client
 
 ## Boundaries and operations
 
-Proposed layout is `apps/web`, `apps/worker`, `packages/core`, `packages/adapters`, `migrations` and `tests/fixtures`. Keep identity, object storage, job dispatch and transport behind interfaces. App-owned data remains exportable independent of Stalwart.
+The repository separates the web UI (`apps/web`), public site (`apps/site`), application API (`apps/worker`), inbound mail processing (`apps/mail-worker`), shared rules (`packages/core`), and storage adapters and migrations (`packages/database`). Keep identity, object storage, job dispatch and transport behind interfaces. App-owned data remains exportable independent of Stalwart.
 
-Follow [the pilot operations plan](operations.md) for test-domain setup, budget monitoring, account recovery, backups and DNS rollback. It is a checklist only; it does not provision resources or authorize DNS changes.
+Follow [the pilot operations plan](operations.md) for test-domain setup, budget monitoring, account recovery, backups and DNS rollback.
 
 - Index grants by member and mailbox, jobs by state and next attempt. Scope thread references, drafts, search, attachments and exports to authorized mailboxes. Recheck grants on socket events and disconnect on revocation. Reject cross-origin mutations and disable alternate public Worker URLs.
 - Sanitize HTML with an allowlist, isolate in a scriptless sandbox with restrictive CSP and block remote content by default. In the Cloudflare pilot, scan attachments using a private ClamAV Container. Block downloads until scanning succeeds. Quarantine pending, infected or failed scans. Serve authorized downloads as attachments with nosniff. Keep external scanner egress disabled except for controlled signature updates; no public scanner endpoint is allowed.
@@ -82,6 +79,4 @@ Follow [the pilot operations plan](operations.md) for test-domain setup, budget 
 
 ## Pilot budget
 
-[Workers Paid](https://developers.cloudflare.com/workers/platform/pricing/) starts at $5/month per account. [Transactional sending](https://developers.cloudflare.com/email-service/platform/pricing/) includes 3,000 monthly on Paid, then $0.35 per thousand. At 5,000 billable notifications the incremental cost is $0.70. [R2 Standard](https://developers.cloudflare.com/r2/pricing/) at $0.015/GB-month adds $0.75 for 50 billable GB-months at the December rate. Recheck the announced 2027 rate change.
-
-The $6.45 example excludes managed delivery, scanning, domain, backups, identity provider, operations and usage overages. Budget for the VPS only after the pilot. Measure cost per active mailbox during the pilot before setting prices.
+Review current [Workers](https://developers.cloudflare.com/workers/platform/pricing/), [D1](https://developers.cloudflare.com/d1/platform/pricing/), [R2](https://developers.cloudflare.com/r2/pricing/) and [Containers](https://developers.cloudflare.com/containers/platform/pricing/) pricing before provisioning. Actual cost depends on account plan, traffic, stored mail, scanning, backups and identity services. The [operations guide](operations.md) sets the pilot's cost controls; WorkEmail will publish service pricing only after usage is measured.

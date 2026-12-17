@@ -20,7 +20,7 @@ A team can operate its own domain, give each member a private inbox, and handle 
 
 ## Interface contract
 
-[Explore the sample inbox](inbox.html). The prototype illustrates the main workflow. Production must also cover these states.
+[Explore the sample inbox](inbox.html). It illustrates the intended workflow; the requirements below define the behavior for a complete release.
 
 - **Desktop** — workspace and mailbox navigation, searchable thread list, reading pane. Keep sender identity next to Reply. Show assignment and resolution only in shared mailboxes. Distinguish private notes with text and an icon.
 - **Mobile** — one pane at a time, full-screen composer and persistent back navigation that restores selection, scroll and unsent text. Support 360 px width and touch targets of at least 44 px.
