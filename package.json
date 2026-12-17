@@ -12,7 +12,7 @@
   "scripts": {
     "dev": "npm run dev -w @workemail/web",
     "build": "npm run build -w @workemail/web",
-    "typecheck": "tsc -p apps/web && tsc -p apps/worker",
+    "typecheck": "tsc -p apps/web && tsc -p apps/worker && tsc -p apps/mail-worker",
     "test": "node --experimental-strip-types --test tests/*.test.mjs && python3 tests/check_docs.py",
     "check": "npm test && npm run typecheck && npm run build",
     "preview": "npm run build && wrangler dev --config apps/worker/wrangler.jsonc --local",
@@ -20,7 +20,9 @@
     "db:export:d1": "drizzle-kit export --dialect=sqlite --schema=packages/database/schema/d1.ts",
     "db:export:postgres": "drizzle-kit export --dialect=postgresql --schema=packages/database/schema/postgres.ts",
     "db:local": "wrangler d1 migrations apply DB --local --config apps/worker/wrangler.jsonc",
+    "db:seed:local": "wrangler d1 execute DB --local --file packages/database/seed.local.sql --config apps/worker/wrangler.jsonc",
     "worker:check": "wrangler deploy --dry-run --config apps/worker/wrangler.jsonc",
+    "mail-worker:check": "wrangler deploy --dry-run --config apps/mail-worker/wrangler.jsonc",
     "site:check": "wrangler deploy --dry-run --config apps/site/wrangler.jsonc",
     "site:dev": "wrangler dev --local --config apps/site/wrangler.jsonc",
     "site:smoke": "node scripts/site-smoke.mjs"

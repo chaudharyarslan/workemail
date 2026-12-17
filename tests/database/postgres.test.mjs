@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { test } from "node:test";
 import postgres from "postgres";
-import { postgresMailboxes } from "../../packages/database/postgres.ts";
+import { postgresMailboxes, resolvePostgresInboundMailbox } from "../../packages/database/postgres.ts";
 import { checkGrants, schemaSql } from "./contract.mjs";
 
 const url = new URL(process.env.WORKEMAIL_TEST_POSTGRES_URL);
@@ -26,5 +26,18 @@ for (const source of ["migrations", "drizzle"]) {
       WHERE schemaname = ${schema} AND indexname = 'grants_by_mailbox'`;
     assert.match(indexes[0].indexdef, /\(organization_id, mailbox_id\)/);
     await checkGrants(postgresMailboxes(db), exec);
+    await exec(`
+      INSERT INTO organizations VALUES ('mail-org', 'Mail');
+      INSERT INTO members (organization_id, id, role) VALUES ('mail-org', 'owner', 'owner');
+      INSERT INTO mailboxes VALUES ('mail-org', 'inbox', 'team@example.com', 'shared');
+      INSERT INTO organization_domains
+        (organization_id, id, domain, created_by, verification_token, verified_at, created_at)
+        VALUES ('mail-org', 'domain', 'example.com', 'owner', 'local-test', 1800000000000, 1800000000000);
+    `);
+    assert.deepEqual(await resolvePostgresInboundMailbox(db, " Team@Example.com "), {
+      organizationId: "mail-org", mailboxId: "inbox", address: "team@example.com",
+    });
+    await exec("UPDATE organization_domains SET verified_at = NULL WHERE id = 'domain'");
+    assert.equal(await resolvePostgresInboundMailbox(db, "team@example.com"), null);
   });
 }

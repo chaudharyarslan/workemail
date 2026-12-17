@@ -39,6 +39,7 @@ export default function Home() {
           <Icon size={18}/>{label}
           {label === "Inbox" && <small>{rows.filter(row => row.unread && !row.archived).length}</small>}
         </button>)}
+      <a className="preview-link" href="/workspace">Workspace sign-in preview</a>
       <button className="theme" onClick={() => theme(!dark)} aria-label="Toggle theme">{dark ? <Sun/> : <Moon/>}<span>{dark ? "Light" : "Dark"} mode</span></button>
     </nav>
     <section>
