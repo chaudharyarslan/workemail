@@ -35,3 +35,12 @@ test("health requires initialized storage and rejects the unfinished server mode
   assert.equal((await health({ ...env, ...full })).status, 503);
   db.close();
 });
+
+test("Workers Builds previews serve the demo without production storage", async () => {
+  const config = JSON.parse(readFileSync("wrangler.jsonc", "utf8"));
+  assert.deepEqual(config.previews, {}, "Declare a demo preview without binding production resources");
+  assert.equal(config.assets.directory, "./apps/web/out");
+  const health = await app.request("/api/health", {}, config.previews.vars ?? {});
+  assert.equal(health.status, 503);
+  assert.deepEqual(await health.json(), { status: "unavailable" });
+});
