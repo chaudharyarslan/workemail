@@ -1,0 +1,8 @@
+{
+  "name": "@workemail/mail-worker",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "postal-mime": "4.2.1"
+  }
+}

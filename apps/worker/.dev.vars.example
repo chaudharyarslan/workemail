@@ -1,0 +1,13 @@
+ACCESS_TEAM_DOMAIN=https://workemail-local.cloudflareaccess.com
+ACCESS_AUD=workemail-local-preview
+BOOTSTRAP_OWNER_EMAIL=preview@workemail.test
+# OAuth is intentionally unconfigured in the fictional local preview.
+# Configure these after registering a dedicated Cloudflare OAuth client with:
+# zone.read zone-settings.read zone-settings.write dns.read dns.write email-routing-rules.write
+# APP_ORIGIN=http://localhost:8787
+# CLOUDFLARE_OAUTH_SCOPES=zone.read zone-settings.read zone-settings.write dns.read dns.write email-routing-rules.write
+# CLOUDFLARE_OAUTH_CLIENT_ID=
+# CLOUDFLARE_OAUTH_CLIENT_SECRET=
+# CLOUDFLARE_TOKEN_ENCRYPTION_KEY=
+# Leave INBOUND_EMAIL_WORKER_READY unset until the separate mail Worker passes isolated acceptance.
+# INBOUND_EMAIL_WORKER_NAME=workemail-mail-inbound

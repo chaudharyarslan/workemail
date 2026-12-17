@@ -40,7 +40,7 @@ for requirement in (
     assert requirement in operations, f"Missing pilot safeguard: {requirement}"
 print("Pilot operations plan and recovery safeguards passed")
 
-assert "No Email Routing handler or inbound route is deployed" in architecture
+assert "No Email Routing rule or live inbound route is deployed" in architecture
 assert "do not hash raw MIME" in architecture
 print("Inbound email remains gated on retry and scanning safeguards")
 

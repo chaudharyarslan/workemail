@@ -5,6 +5,7 @@ out/
 .env*
 !.env.example
 .dev.vars*
+!apps/worker/.dev.vars.example
 *.tsbuildinfo
 next-env.d.ts
 *.bundle
@@ -14,4 +15,6 @@ AGENTS.md
 TODO.md
 AGENTS.private.md
 TODO.private.md
+WE-04-study.private.md
+ONBOARDING.private.md
 WE-36.patch
