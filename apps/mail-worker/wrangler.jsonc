@@ -1,0 +1,32 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "workemail-mail-inbound-local",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": false,
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "workemail-local",
+    "database_id": "00000000-0000-0000-0000-000000000000",
+    "migrations_dir": "../../packages/database/migrations/d1"
+  }],
+  "r2_buckets": [{ "binding": "MAIL", "bucket_name": "workemail-local-mail" }],
+  "queues": {
+    "producers": [{ "binding": "INBOUND_QUEUE", "queue": "workemail-mail-inbound-local" }],
+    "consumers": [{
+      "queue": "workemail-mail-inbound-local",
+      "max_batch_size": 10,
+      "max_retries": 5,
+      "dead_letter_queue": "workemail-mail-inbound-dlq-local"
+    }]
+  },
+  "containers": [{
+    "class_name": "ClamAvScanner",
+    "scheduling_policy": "durable_object",
+    "images": { "base": { "dockerfile": "./clamav/Dockerfile" } },
+  }],
+  "durable_objects": {
+    "bindings": [{ "name": "AV_SCANNER", "class_name": "ClamAvScanner" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ClamAvScanner"] }]
+}

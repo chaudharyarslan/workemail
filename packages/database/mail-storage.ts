@@ -11,6 +11,7 @@ export type IncomingReceipt = {
   messageId?: string | null;
   inReplyTo?: string | null;
   references?: string | null;
+  fingerprint?: string | null;
   raw: Uint8Array;
 };
 
@@ -27,6 +28,7 @@ export type StoredReceipt = {
   referencesHeader: string | null;
   rawObjectKey: string;
   rawSha256: string;
+  fingerprint: string | null;
   state: "pending" | "indexed" | "quarantined";
   attempts: number;
 };
@@ -35,7 +37,7 @@ const receiptColumns = `id, organization_id AS organizationId, mailbox_id AS mai
   envelope_from AS envelopeFrom, envelope_to AS envelopeTo, received_at AS receivedAt,
   subject, message_id AS messageId, in_reply_to AS inReplyTo,
   references_header AS referencesHeader, raw_object_key AS rawObjectKey,
-  raw_sha256 AS rawSha256, state, attempts`;
+  raw_sha256 AS rawSha256, fingerprint, state, attempts`;
 
 function hex(bytes: Uint8Array) {
   return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
@@ -60,18 +62,20 @@ export async function storeReceipt(db: D1Database, bucket: R2Bucket, input: Inco
 
   const id = input.id ?? makeId();
   if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error("Receipt ID must be a UUID");
+  if (input.fingerprint && !/^[0-9a-f]{64}$/i.test(input.fingerprint)) throw new Error("Receipt fingerprint must be SHA-256");
   const digest = await sha256(input.raw);
   const rawObjectKey = `raw/${id}/${digest}`;
 
   const existing = await db.prepare(`SELECT ${receiptColumns} FROM mail_receipts WHERE id = ?`)
     .bind(id).first<StoredReceipt>();
   if (existing) {
-    if (existing.rawSha256 !== digest || existing.organizationId !== input.organizationId ||
+    const sameFingerprint = Boolean(input.fingerprint && existing.fingerprint === input.fingerprint);
+    if ((!sameFingerprint && existing.rawSha256 !== digest) || existing.organizationId !== input.organizationId ||
       existing.mailboxId !== input.mailboxId || existing.envelopeFrom !== input.envelopeFrom ||
       existing.envelopeTo !== input.envelopeTo) {
       throw new Error("Receipt ID was reused for different content");
     }
-    if (!await bucket.head(existing.rawObjectKey)) {
+    if (!await bucket.head(existing.rawObjectKey) && existing.rawSha256 === digest) {
       await bucket.put(existing.rawObjectKey, input.raw, {
         httpMetadata: { contentType: "message/rfc822" },
         customMetadata: { sha256: digest },
@@ -88,21 +92,31 @@ export async function storeReceipt(db: D1Database, bucket: R2Bucket, input: Inco
     await db.prepare(`
       INSERT INTO mail_receipts (
         id, organization_id, mailbox_id, envelope_from, envelope_to, received_at,
-        subject, message_id, in_reply_to, references_header, raw_object_key, raw_sha256
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        subject, message_id, in_reply_to, references_header, raw_object_key, raw_sha256, fingerprint
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `).bind(
       id, input.organizationId, input.mailboxId, input.envelopeFrom, input.envelopeTo,
       input.receivedAt, input.subject?.trim() || "(no subject)", input.messageId ?? null,
-      input.inReplyTo ?? null, input.references ?? null, rawObjectKey, digest,
+      input.inReplyTo ?? null, input.references ?? null, rawObjectKey, digest, input.fingerprint ?? null,
     ).run();
   } catch (error) {
     try {
       const winner = await db.prepare(`SELECT ${receiptColumns} FROM mail_receipts WHERE id = ?`)
         .bind(id).first<StoredReceipt>();
-      if (winner?.rawSha256 === digest && winner.organizationId === input.organizationId &&
+      const sameFingerprint = Boolean(input.fingerprint && winner?.fingerprint === input.fingerprint);
+      if (winner && (winner.rawSha256 === digest || sameFingerprint) && winner.organizationId === input.organizationId &&
         winner.mailboxId === input.mailboxId && winner.envelopeFrom === input.envelopeFrom &&
         winner.envelopeTo === input.envelopeTo) {
+        await bucket.delete(rawObjectKey);
         return winner;
+      }
+      if (input.fingerprint) {
+        const fingerprintWinner = await db.prepare(`SELECT ${receiptColumns} FROM mail_receipts WHERE organization_id = ? AND mailbox_id = ? AND fingerprint = ?`)
+          .bind(input.organizationId, input.mailboxId, input.fingerprint).first<StoredReceipt>();
+        if (fingerprintWinner) {
+          await bucket.delete(rawObjectKey);
+          return fingerprintWinner;
+        }
       }
     } catch {
       // Keep the original persistence error; the sender can retry the event.
@@ -115,7 +129,7 @@ export async function storeReceipt(db: D1Database, bucket: R2Bucket, input: Inco
     envelopeFrom: input.envelopeFrom, envelopeTo: input.envelopeTo, receivedAt: input.receivedAt,
     subject: input.subject?.trim() || "(no subject)", messageId: input.messageId ?? null,
     inReplyTo: input.inReplyTo ?? null, referencesHeader: input.references ?? null,
-    rawObjectKey, rawSha256: digest, state: "pending", attempts: 0,
+    rawObjectKey, rawSha256: digest, fingerprint: input.fingerprint ?? null, state: "pending", attempts: 0,
   };
 }
 
@@ -169,6 +183,11 @@ export async function indexReceipt(db: D1Database, bucket: R2Bucket, receiptId: 
   }>();
   if (!indexed) throw new Error("Receipt could not be indexed");
   return indexed;
+}
+
+export async function quarantineReceipt(db: D1Database, receiptId: string) {
+  await db.prepare("UPDATE mail_receipts SET state = 'quarantined' WHERE id = ? AND state = 'pending'")
+    .bind(receiptId).run();
 }
 
 export async function readMessage(db: D1Database, bucket: R2Bucket, organizationId: string,
