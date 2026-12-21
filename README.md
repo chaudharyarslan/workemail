@@ -10,7 +10,7 @@ In the demo, assign a Support conversation to yourself, find it under **Assigned
 
 ## Why WorkEmail?
 
-Small teams often need two things from the same inbox. Each person needs a private address, and everyone on duty needs to see who is handling a message to `support@example.com`. WorkEmail puts those workflows together and lets you deploy the pilot in your own Cloudflare account.
+Small teams often need two things from the same inbox. Each person needs a private address, and everyone on duty needs to see who is handling a message to `support@workemail.dev`. WorkEmail puts those workflows together and lets you deploy the pilot in your own Cloudflare account.
 
 | Project | Where it fits |
 | --- | --- |
