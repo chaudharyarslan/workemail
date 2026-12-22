@@ -4,6 +4,21 @@
 
 An open-source workspace for small teams that want to run business email on their own domain. One person can manage a private inbox and help answer a shared address without sharing a password.
 
+[**Try the live demo →**](https://workemail.dev/#preview) · [Good first issues](https://github.com/chaudharyarslan/workemail/labels/good%20first%20issue) · [Discussions](https://github.com/chaudharyarslan/workemail/discussions)
+
+In the demo, assign a Support conversation to yourself, find it under **Assigned to me**, then switch to your personal inbox. All messages are fictional. You can try it without an account and nothing is sent.
+
+## Why WorkEmail?
+
+Small teams often need two things from the same inbox. Each person needs a private address, and everyone on duty needs to see who is handling a message to `support@workemail.dev`. WorkEmail puts those workflows together and lets you deploy the pilot in your own Cloudflare account.
+
+| Project | Where it fits |
+| --- | --- |
+| [Google Workspace](https://workspace.google.com/) | A managed suite with Gmail, Calendar, Drive and Docs. |
+| [UnInbox](https://github.com/un/inbox) | A team communication app that can work with existing email infrastructure. |
+| [mailcow](https://docs.mailcow.email/) | A Docker-based mail server stack for teams that operate their own servers. |
+| WorkEmail | An open-source, email-first preview built on Workers, D1 and R2. You can try the web workspace without running a mail server. |
+
 **Early pilot development · December 2026** — WorkEmail is building a team workspace on Cloudflare Workers, D1 and R2. The repository includes first-run organization setup, mailbox access controls and an inbound mail processing path. Pilot deployment and isolated mail acceptance are still required before enabling live routing. IMAP synchronization and authenticated SMTP submission are planned for a later Stalwart and PostgreSQL mode.
 
 [**Try the live demo →**](https://workemail.dev/#preview) — explore the sample inbox with fictional messages; no account is needed and no email is sent.

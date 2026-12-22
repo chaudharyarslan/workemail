@@ -9,6 +9,12 @@ The Deploy to Cloudflare button creates a copy of this repository in your GitHub
 3. Review the build and deploy commands. Set the build command to `npm run build` and the deploy command to `npm run deploy`, then select **Deploy**. If Cloudflare fills in `npx wrangler deploy`, replace it with `npm run deploy` so the D1 migrations run as part of setup.
 4. When the build completes, open the generated `workers.dev` URL. The public interface and API are deployed, but authenticated workspace pages require Cloudflare Access configuration.
 
+## Branch previews
+
+Workers Builds runs `npm run build` and `npx wrangler preview` for review branches. The empty [`previews` block](https://developers.cloudflare.com/workers/previews/configuration/) in the root `wrangler.jsonc` lets Wrangler upload the branch’s web assets without copying production bindings. Open the preview root to try the fictional inbox. With no preview storage, `/api/health` returns HTTP 503 and the live workspace is unavailable.
+
+Keep production resources and secrets out of the dashboard’s Previews Base settings. For database-backed testing, use the [local Worker preview](../README.md#local-development) with local D1 and R2.
+
 ## Protect the workspace with Access
 
 Create a Cloudflare Access self-hosted application for the generated Worker hostname. Add an allow policy for your intended initial administrator. In the WorkEmail Worker settings, set `ACCESS_TEAM_DOMAIN` to your Access team origin and `ACCESS_AUD` to the application's audience tag. Set `BOOTSTRAP_OWNER_EMAIL` to the allowed administrator's email, then visit `/workspace/setup` and create the first organization. Remove `BOOTSTRAP_OWNER_EMAIL` and redeploy after setup. Cloudflare Access manages sign-in and MFA; WorkEmail does not create a separate password.
