@@ -1,20 +1,19 @@
 ---
 name: Feature request
-about: Suggest an idea for this project
+about: Suggest an improvement to WorkEmail
 title: ''
-labels: ''
+labels: enhancement
 assignees: ''
-
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+**What user problem should this solve?**
+Describe who is affected and what they cannot do today.
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+**What would you like to happen?**
+Describe the outcome you want. An implementation proposal is optional.
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
+**Alternatives or context**
+Share alternatives, examples or additional context.
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+**Screenshots or references**
+Add links or images if they help explain the request.

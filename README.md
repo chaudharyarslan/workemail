@@ -6,6 +6,8 @@ An open-source workspace for small teams that want to run business email on thei
 
 **Early pilot development · December 2026** — WorkEmail is building a team workspace on Cloudflare Workers, D1 and R2. The repository includes first-run organization setup, mailbox access controls and an inbound mail processing path. Pilot deployment and isolated mail acceptance are still required before enabling live routing. IMAP synchronization and authenticated SMTP submission are planned for a later Stalwart and PostgreSQL mode.
 
+[**Try the live demo →**](https://workemail.dev/#preview) — explore the sample inbox with fictional messages; no account is needed and no email is sent.
+
 ## Maintainer commands
 
 Run `bash scripts/push.sh` to publish committed changes to a review branch. Merge the PR after checks pass. To release the homepage from GitHub main, run `bash scripts/deploy.sh --publish`. See the [release guide](docs/release.md) for the dry run and recovery steps.
@@ -50,6 +52,12 @@ For a fresh Worker preview run `npm run build`, `npm run db:local`, then `npm ru
 - [Technology stack, mail flow and operating costs](docs/architecture.md)
 - [Product roadmap and readiness criteria](docs/plan.md)
 - [Interactive inbox example](docs/inbox.html) — uses sample data and sends nothing.
+
+## Contributing and security
+
+- [Contributing guide](CONTRIBUTING.md) — local setup, checks and pull request expectations.
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md) — report vulnerabilities privately.
 
 ## License
 
