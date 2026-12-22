@@ -19,6 +19,7 @@ npm ci
 npm run dev
 ```
 
+Run `npm run check` before submitting; it runs the tests, type checks and production build. For infrastructure-only changes, also run the relevant command such as `npm run worker:check` or `npm run site:check`. D1 schema changes should include migrations for both D1 and PostgreSQL when the schemas are intended to remain aligned.
 Open http://localhost:3000 and confirm the sample inbox loads. Run `npm run check` before submitting. It runs the tests, type checks and production build. For infrastructure-only changes, also run the relevant command such as `npm run worker:check` or `npm run site:check`. D1 schema changes should include migrations for both D1 and PostgreSQL when the schemas are intended to remain aligned.
 
 ## Pull requests

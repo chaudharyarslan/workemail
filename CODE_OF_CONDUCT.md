@@ -19,6 +19,6 @@ Harassment, discrimination, personal attacks, doxxing, and unwelcome sexual atte
 
 This code applies in WorkEmail repositories, issue trackers, pull requests, discussions and project-related public spaces. Project maintainers may remove content or restrict participation for conduct that violates it. They will consider the impact and context of each incident and may take corrective action, issue a warning, or temporarily or permanently restrict participation.
 
-Use the **Report content** option on the relevant GitHub post to alert moderators or GitHub Support. Keep personal details out of public replies. For security vulnerabilities, use the private reporting instructions in [SECURITY.md](SECURITY.md).
+Report conduct concerns privately to the project maintainer through [the WorkEmail GitHub profile](https://github.com/chaudharyarslan). For security vulnerabilities, use the private reporting instructions in [SECURITY.md](SECURITY.md).
 
 The Contributor Covenant is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

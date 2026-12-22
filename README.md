@@ -21,6 +21,8 @@ Small teams often need two things from the same inbox. Each person needs a priva
 
 **Early pilot development · December 2026** — WorkEmail is building a team workspace on Cloudflare Workers, D1 and R2. The repository includes first-run organization setup, mailbox access controls and an inbound mail processing path. Pilot deployment and isolated mail acceptance are still required before enabling live routing. IMAP synchronization and authenticated SMTP submission are planned for a later Stalwart and PostgreSQL mode.
 
+[**Try the live demo →**](https://workemail.dev/#preview) — explore the sample inbox with fictional messages; no account is needed and no email is sent.
+
 ## Maintainer commands
 
 Run `bash scripts/push.sh` to publish committed changes to a review branch. Merge the PR after checks pass. To release the homepage from GitHub main, run `bash scripts/deploy.sh --publish`. See the [release guide](docs/release.md) for the dry run and recovery steps.
